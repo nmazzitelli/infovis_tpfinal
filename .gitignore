@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Los datos crudos pueden ser grandes o contener descargas reproducibles.
+data/raw/*
+!data/raw/.gitkeep
+
