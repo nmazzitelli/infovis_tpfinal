@@ -2,7 +2,7 @@
 
 ## Tema
 
-¿Cómo afectó la inflación de los alimentos la posibilidad de acceder a una dieta saludable en Argentina y Latinoamérica?
+¿Cómo evolucionaron la inflación de los alimentos y el costo de una dieta saludable en Argentina, y qué relación se observa en Latinoamérica entre el costo de esa dieta y la población que no puede pagarla?
 
 ## Objetivo
 
