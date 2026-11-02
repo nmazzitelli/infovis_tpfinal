@@ -12,3 +12,7 @@ Explorar datos de World Bank Data360 y desarrollar hasta tres visualizaciones pa
 
 <https://nmazzitelli.github.io/infovis_tpfinal/>
 
+## Datos
+
+La recopilación y preparación de los datos está documentada en [`data/README.md`](data/README.md).
+
