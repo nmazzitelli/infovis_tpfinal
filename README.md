@@ -16,3 +16,7 @@ Explorar datos de World Bank Data360 y desarrollar hasta tres visualizaciones pa
 
 La recopilación y preparación de los datos está documentada en [`data/README.md`](data/README.md).
 
+## Google Colab
+
+[Abrir el desarrollo completo en Google Colab](https://colab.research.google.com/github/nmazzitelli/infovis_tpfinal/blob/main/notebooks/TP_Final_Data360.ipynb)
+
