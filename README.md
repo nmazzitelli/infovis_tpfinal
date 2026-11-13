@@ -8,15 +8,14 @@
 
 Explorar datos de World Bank Data360 y desarrollar hasta tres visualizaciones para responder la pregunta.
 
-## Sitio
+## Entrega
 
-<https://nmazzitelli.github.io/infovis_tpfinal/>
+- [Ver el trabajo como página](https://nmazzitelli.github.io/infovis_tpfinal/)
+- [Ver el notebook](notebooks/TP_Final_Data360.ipynb)
 
 ## Datos
 
 La recopilación y preparación de los datos está documentada en [`data/README.md`](data/README.md).
 
-## Google Colab
-
-[Abrir el desarrollo completo en Google Colab](https://colab.research.google.com/github/nmazzitelli/infovis_tpfinal/blob/main/notebooks/TP_Final_Data360.ipynb)
+El notebook también puede abrirse en Google Colab si se necesita volver a ejecutar las consultas.
 
