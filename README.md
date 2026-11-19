@@ -10,7 +10,7 @@ Explorar datos de World Bank Data360 y desarrollar hasta tres visualizaciones pa
 
 ## Vista
 
-https://nmazzitelli.github.io/infovis_tpfinal/)
+https://nmazzitelli.github.io/infovis_tpfinal/
 
 ## Datos
 
