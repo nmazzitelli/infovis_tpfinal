@@ -8,10 +8,9 @@
 
 Explorar datos de World Bank Data360 y desarrollar hasta tres visualizaciones para responder la pregunta.
 
-## Entrega
+## Vista
 
-- [Ver el trabajo como página](https://nmazzitelli.github.io/infovis_tpfinal/)
-- [Ver el notebook](notebooks/TP_Final_Data360.ipynb)
+https://nmazzitelli.github.io/infovis_tpfinal/)
 
 ## Datos
 
