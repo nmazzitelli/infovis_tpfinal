@@ -7793,7 +7793,25 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
+<!-- End of mermaid configuration -->
+<style>
+  .jp-OutputArea-output.jp-RenderedHTMLCommon table {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .jp-OutputArea-output .vega-embed.has-actions {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .jp-OutputArea-output .vega-embed.has-actions details {
+    position: absolute !important;
+    right: 0;
+    top: 0;
+  }
+</style>
+</head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=introduccion">
@@ -7801,11 +7819,10 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="TP-Final---Visualizaci%C3%B3n-de-Informaci%C3%B3n">TP Final - Visualización de Información<a class="anchor-link" href="#TP-Final---Visualizaci%C3%B3n-de-Informaci%C3%B3n">¶</a></h1><h2 id="Inflaci%C3%B3n-alimentaria-y-acceso-a-una-dieta-saludable">Inflación alimentaria y acceso a una dieta saludable<a class="anchor-link" href="#Inflaci%C3%B3n-alimentaria-y-acceso-a-una-dieta-saludable">¶</a></h2><p><strong>Pregunta de trabajo</strong></p>
+<h1 id="Trabajo-Pr%C3%A1ctico-%E2%80%93-Visualizaci%C3%B3n-de-Datos-utilizando-la-World-Bank-Data360">Trabajo Práctico – Visualización de Datos utilizando la World Bank Data360<a class="anchor-link" href="#Trabajo-Pr%C3%A1ctico-%E2%80%93-Visualizaci%C3%B3n-de-Datos-utilizando-la-World-Bank-Data360">¶</a></h1><h2 id="Inflaci%C3%B3n-alimentaria-y-acceso-a-una-dieta-saludable">Inflación alimentaria y acceso a una dieta saludable<a class="anchor-link" href="#Inflaci%C3%B3n-alimentaria-y-acceso-a-una-dieta-saludable">¶</a></h2><p><strong>Pregunta de trabajo</strong></p>
 <blockquote>
 <p>¿Cómo evolucionaron la inflación de los alimentos y el costo de una dieta saludable en Argentina, y qué relación se observa en Latinoamérica entre el costo de esa dieta y la población que no puede pagarla?</p>
 </blockquote>
-<p>El trabajo sigue los tres puntos de la consigna: explorar la API Data360, desarrollar tres visualizaciones y contar una historia basada en los datos.</p>
 <p><strong>Fuente:</strong> <a href="https://data360.worldbank.org/en/api">World Bank Data360 API</a></p>
 </div>
 </div>
@@ -7816,13 +7833,8 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="1.-Exploraci%C3%B3n-de-la-API-Data360">1. Exploración de la API Data360<a class="anchor-link" href="#1.-Exploraci%C3%B3n-de-la-API-Data360">¶</a></h1><p>Primero revisamos qué bases existen, qué indicadores contienen y cómo está organizada una observación. Para consultar la API usamos cuatro bibliotecas:</p>
-<ul>
-<li><code>requests</code>: realiza las consultas.</li>
-<li><code>pandas</code>: organiza las respuestas en tablas.</li>
-<li><code>altair</code>: crea los gráficos.</li>
-<li><code>display</code>: muestra tablas dentro del notebook.</li>
-</ul>
+<h1 id="1.-Exploraci%C3%B3n-de-la-API-Data360">1. Exploración de la API Data360<a class="anchor-link" href="#1.-Exploraci%C3%B3n-de-la-API-Data360">¶</a></h1><p>Primero exploramos la API como pide la consigna: qué bases existen, qué indicadores tienen y cómo se organizan los datos. Después elegimos los que sirven para nuestra pregunta.</p>
+<p>Usamos <code>requests</code> para consultar la API, <code>pandas</code> para ordenar las respuestas y <code>display</code> para mostrar tablas. Más adelante usamos <code>altair</code> para los gráficos. Primero importamos estas herramientas y definimos la dirección de la API:</p>
 </div>
 </div>
 </div>
@@ -7850,7 +7862,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.1-%C2%BFQu%C3%A9-bases-de-datos-existen?">1.1 ¿Qué bases de datos existen?<a class="anchor-link" href="#1.1-%C2%BFQu%C3%A9-bases-de-datos-existen?">¶</a></h2><p>Data360 no tiene un endpoint llamado <code>databases</code>. Para obtener la lista usamos <code>POST /searchv2</code> y agrupamos los indicadores por <code>database_id</code>. La respuesta devuelve el código de cada base y la cantidad de indicadores que contiene.</p>
+<h2 id="1.1-%C2%BFQu%C3%A9-bases-de-datos-existen?">1.1 ¿Qué bases de datos existen?<a class="anchor-link" href="#1.1-%C2%BFQu%C3%A9-bases-de-datos-existen?">¶</a></h2><p>Data360 no ofrece una lista directa de bases. La documentación muestra <code>POST /data360/searchv2</code> para buscar indicadores. Primero buscamos en todo el catálogo con <code>search: "*"</code> y agrupamos los resultados por <code>series_description/database_id</code>. Así vemos los códigos de las bases y cuántos indicadores tiene cada una.</p>
 </div>
 </div>
 </div>
@@ -7861,25 +7873,33 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">url_bases</span> <span class="o">=</span> <span class="n">API</span> <span class="o">+</span> <span class="s2">"/searchv2"</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Armamos la direccion del buscador de Data360</span>
+<span class="n">url_bases</span> <span class="o">=</span> <span class="n">API</span> <span class="o">+</span> <span class="s2">"/searchv2"</span>
 
+<span class="c1"># Preparamos las instrucciones para enviar al buscador</span>
 <span class="n">consulta_bases</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"search"</span><span class="p">:</span> <span class="s2">"*"</span><span class="p">,</span>
-    <span class="s2">"filter"</span><span class="p">:</span> <span class="s2">"type eq 'indicator'"</span><span class="p">,</span>
-    <span class="s2">"facets"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"series_description/database_id,count:1000"</span><span class="p">],</span>
-    <span class="s2">"top"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="s2">"search"</span><span class="p">:</span> <span class="s2">"*"</span><span class="p">,</span>                                           <span class="c1"># * busca en todo el catalogo</span>
+    <span class="s2">"filter"</span><span class="p">:</span> <span class="s2">"type eq 'indicator'"</span><span class="p">,</span>                         <span class="c1"># incluimos solo indicadores</span>
+    <span class="s2">"facets"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"series_description/database_id,count:1000"</span><span class="p">],</span> <span class="c1"># agrupamos por base y pedimos hasta 1000 grupos</span>
+    <span class="s2">"top"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>                                                <span class="c1"># no pedimos indicadores individuales, solo resumen por base</span>
 <span class="p">}</span>
 
-<span class="n">respuesta</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url_bases</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">consulta_bases</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+<span class="c1"># Enviamos la consulta y guardamos la respuesta</span>
+<span class="n">respuesta</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url_bases</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">consulta_bases</span><span class="p">)</span>
+
+<span class="c1"># Si la API responde con un error, detenemos la ejecucion</span>
 <span class="n">respuesta</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
 
+<span class="c1"># Convertimos la respuesta a JSON y extraemos las bases</span>
 <span class="n">facetas</span> <span class="o">=</span> <span class="n">respuesta</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"@search.facets"</span><span class="p">][</span><span class="s2">"series_description/database_id"</span><span class="p">]</span>
+
+<span class="c1"># Convertimos este resumen en una tabla de pandas</span>
 <span class="n">bases</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">facetas</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
-    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="s2">"base_id"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">:</span> <span class="s2">"cantidad_indicadores"</span><span class="p">}</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="s2">"base_id"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">:</span> <span class="s2">"cantidad_indicadores"</span><span class="p">}</span> <span class="c1"># Renombramos columnas para que se entienda mejor</span>
 <span class="p">)</span>
 
-<span class="n">display</span><span class="p">(</span><span class="n">bases</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">15</span><span class="p">))</span>
-<span class="n">display</span><span class="p">(</span><span class="n">bases</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"base_id"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="s2">"FAO_CP"</span><span class="p">,</span> <span class="s2">"FAO_CAHD"</span><span class="p">]])</span>
+<span class="c1"># Mostramos las 15 bases con mas indicadores como ejemplo</span>
+<span class="n">display</span><span class="p">(</span><span class="n">bases</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"index"</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7891,148 +7911,78 @@ a.anchor-link {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
+<style type="text/css">
 </style>
-<table border="1" class="dataframe">
+<table id="T_81301">
 <thead>
-<tr style="text-align: right;">
-<th></th>
-<th>base_id</th>
-<th>cantidad_indicadores</th>
+<tr>
+<th class="col_heading level0 col0" id="T_81301_level0_col0">base_id</th>
+<th class="col_heading level0 col1" id="T_81301_level0_col1">cantidad_indicadores</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th>0</th>
-<td>WB_WDI</td>
-<td>1545</td>
+<td class="data row0 col0" id="T_81301_row0_col0">WB_WDI</td>
+<td class="data row0 col1" id="T_81301_row0_col1">1545</td>
 </tr>
 <tr>
-<th>1</th>
-<td>IMF_BOP</td>
-<td>1146</td>
+<td class="data row1 col0" id="T_81301_row1_col0">IMF_BOP</td>
+<td class="data row1 col1" id="T_81301_row1_col1">1146</td>
 </tr>
 <tr>
-<th>2</th>
-<td>WB_EDSTATS</td>
-<td>1072</td>
+<td class="data row2 col0" id="T_81301_row2_col0">WB_EDSTATS</td>
+<td class="data row2 col1" id="T_81301_row2_col1">1072</td>
 </tr>
 <tr>
-<th>3</th>
-<td>WB_ES</td>
-<td>584</td>
+<td class="data row3 col0" id="T_81301_row3_col0">WB_ES</td>
+<td class="data row3 col1" id="T_81301_row3_col1">584</td>
 </tr>
 <tr>
-<th>4</th>
-<td>IMF_IFS</td>
-<td>495</td>
+<td class="data row4 col0" id="T_81301_row4_col0">IMF_IFS</td>
+<td class="data row4 col1" id="T_81301_row4_col1">495</td>
 </tr>
 <tr>
-<th>5</th>
-<td>WB_GS</td>
-<td>363</td>
+<td class="data row5 col0" id="T_81301_row5_col0">WB_GS</td>
+<td class="data row5 col1" id="T_81301_row5_col1">363</td>
 </tr>
 <tr>
-<th>6</th>
-<td>WB_FINDEX</td>
-<td>280</td>
+<td class="data row6 col0" id="T_81301_row6_col0">WB_FINDEX</td>
+<td class="data row6 col1" id="T_81301_row6_col1">280</td>
 </tr>
 <tr>
-<th>7</th>
-<td>IMF_GFS_SOO</td>
-<td>218</td>
+<td class="data row7 col0" id="T_81301_row7_col0">IMF_GFS_SOO</td>
+<td class="data row7 col1" id="T_81301_row7_col1">218</td>
 </tr>
 <tr>
-<th>8</th>
-<td>BS_SGI</td>
-<td>193</td>
+<td class="data row8 col0" id="T_81301_row8_col0">BS_SGI</td>
+<td class="data row8 col1" id="T_81301_row8_col1">193</td>
 </tr>
 <tr>
-<th>9</th>
-<td>WB_HNP</td>
-<td>192</td>
+<td class="data row9 col0" id="T_81301_row9_col0">WB_HNP</td>
+<td class="data row9 col1" id="T_81301_row9_col1">192</td>
 </tr>
 <tr>
-<th>10</th>
-<td>IMF_FSIC</td>
-<td>184</td>
+<td class="data row10 col0" id="T_81301_row10_col0">IMF_FSIC</td>
+<td class="data row10 col1" id="T_81301_row10_col1">184</td>
 </tr>
 <tr>
-<th>11</th>
-<td>WEF_GCI</td>
-<td>169</td>
+<td class="data row11 col0" id="T_81301_row11_col0">WEF_GCI</td>
+<td class="data row11 col1" id="T_81301_row11_col1">169</td>
 </tr>
 <tr>
-<th>12</th>
-<td>WEF_GCIHH</td>
-<td>163</td>
+<td class="data row12 col0" id="T_81301_row12_col0">WEF_GCIHH</td>
+<td class="data row12 col1" id="T_81301_row12_col1">163</td>
 </tr>
 <tr>
-<th>13</th>
-<td>WEF_TTDI</td>
-<td>140</td>
+<td class="data row13 col0" id="T_81301_row13_col0">WEF_TTDI</td>
+<td class="data row13 col1" id="T_81301_row13_col1">140</td>
 </tr>
 <tr>
-<th>14</th>
-<td>WB_HCP</td>
-<td>129</td>
+<td class="data row14 col0" id="T_81301_row14_col0">WB_HCP</td>
+<td class="data row14 col1" id="T_81301_row14_col1">129</td>
 </tr>
 </tbody>
 </table>
-</div>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>cantidad_indicadores</th>
-</tr>
-<tr>
-<th>base_id</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>FAO_CP</th>
-<td>3</td>
-</tr>
-<tr>
-<th>FAO_CAHD</th>
-<td>9</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 </div>
 </div>
@@ -8043,11 +7993,46 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>La primera tabla es una muestra de las bases con más indicadores. La segunda confirma las dos bases que usamos:</p>
-<ul>
-<li><code>FAO_CP</code>: índices de precios al consumidor de FAO.</li>
-<li><code>FAO_CAHD</code>: costo y accesibilidad de una dieta saludable.</li>
-</ul>
+<p>La tabla muestra una parte del catálogo. Para encontrar bases relacionadas con nuestro tema, buscamos frases sobre inflación alimentaria, costo de la dieta y población que no puede pagarla. Cada resultado indica el nombre del indicador, su código y la base a la que pertenece.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=busqueda-por-tema">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Buscamos frases relacionadas con la inflacion y la dieta saludable</span>
+<span class="k">for</span> <span class="n">tema</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"food inflation"</span><span class="p">,</span> <span class="s2">"cost of a healthy diet"</span><span class="p">,</span> <span class="s2">"unable to afford a healthy diet"</span><span class="p">]:</span>
+    <span class="n">consulta_tema</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"search"</span><span class="p">:</span> <span class="n">tema</span><span class="p">,</span>                   <span class="c1"># Reemplaza el "*" de la consulta anterior</span>
+        <span class="s2">"filter"</span><span class="p">:</span> <span class="s2">"type eq 'indicator'"</span><span class="p">,</span>  <span class="c1"># Buscamos solo indicadores</span>
+        <span class="s2">"top"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>                         <span class="c1"># Mostramos el primer resultado</span>
+    <span class="p">}</span>
+    <span class="n">respuesta_tema</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url_bases</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">consulta_tema</span><span class="p">)</span>
+    <span class="n">respuesta_tema</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+
+    <span class="c1"># La respuesta incluye el nombre, el codigo y la base del indicador</span>
+    <span class="n">indicador</span> <span class="o">=</span> <span class="n">respuesta_tema</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"value"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"series_description"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">tema</span><span class="p">,</span> <span class="s2">"→"</span><span class="p">,</span> <span class="n">indicador</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="s2">"→"</span><span class="p">,</span> <span class="n">indicador</span><span class="p">[</span><span class="s2">"idno"</span><span class="p">],</span> <span class="s2">"→"</span><span class="p">,</span> <span class="n">indicador</span><span class="p">[</span><span class="s2">"database_id"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>food inflation → Food price inflation → FAO_CP_23014 → FAO_CP
+cost of a healthy diet → Cost of a healthy diet (PPP dollar per person per day) → FAO_CAHD_7004 → FAO_CAHD
+unable to afford a healthy diet → Percentage of the population unable to afford a healthy diet (percent) → FAO_CAHD_7005 → FAO_CAHD
+</pre>
+</div>
 </div>
 </div>
 </div>
@@ -8057,7 +8042,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.2-%C2%BFQu%C3%A9-indicadores-est%C3%A1n-disponibles?">1.2 ¿Qué indicadores están disponibles?<a class="anchor-link" href="#1.2-%C2%BFQu%C3%A9-indicadores-est%C3%A1n-disponibles?">¶</a></h2><p>El endpoint <code>GET /indicators</code> recibe el código de una base y devuelve sus indicadores. Hacemos la misma consulta para las dos bases seleccionadas.</p>
+<h2 id="1.2-%C2%BFQu%C3%A9-indicadores-est%C3%A1n-disponibles?">1.2 ¿Qué indicadores están disponibles?<a class="anchor-link" href="#1.2-%C2%BFQu%C3%A9-indicadores-est%C3%A1n-disponibles?">¶</a></h2><p>Las búsquedas anteriores nos llevaron a dos bases: <code>FAO_CP</code> (<em>Consumer Prices</em>, precios al consumidor) y <code>FAO_CAHD</code> (<em>Cost and Affordability of a Healthy Diet</em>, costo y posibilidad de pagar una dieta saludable). El endpoint <code>GET /indicators</code> recibe el código de una base y devuelve la lista de sus indicadores. Consultamos las dos bases.</p>
 </div>
 </div>
 </div>
@@ -8068,23 +8053,35 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">url_indicadores</span> <span class="o">=</span> <span class="n">API</span> <span class="o">+</span> <span class="s2">"/indicators"</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Armamos la direccion de la API para consultar los indicadores</span>
+<span class="n">url_indicadores</span> <span class="o">=</span> <span class="n">API</span> <span class="o">+</span> <span class="s2">"/indicators"</span>
 
+<span class="c1"># Pedimos los indicadores de la base FAO_CP</span>
 <span class="n">respuesta_cp</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-    <span class="n">url_indicadores</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"datasetId"</span><span class="p">:</span> <span class="s2">"FAO_CP"</span><span class="p">},</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">90</span>
+    <span class="n">url_indicadores</span><span class="p">,</span>                    <span class="c1"># Direccion a la que le hacemos la consulta</span>
+    <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"datasetId"</span><span class="p">:</span> <span class="s2">"FAO_CP"</span><span class="p">},</span>     <span class="c1"># Indicamos que base queremos consultar</span>
 <span class="p">)</span>
+
+<span class="c1"># Si la consulta falla se detiene la ejecucion y se muestra el error</span>
 <span class="n">respuesta_cp</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
 
+<span class="c1"># Hacemos la misma consulta para FAO_CAHD</span>
 <span class="n">respuesta_cahd</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-    <span class="n">url_indicadores</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"datasetId"</span><span class="p">:</span> <span class="s2">"FAO_CAHD"</span><span class="p">},</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">90</span>
+    <span class="n">url_indicadores</span><span class="p">,</span>                    <span class="c1"># Misma direccion</span>
+    <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s2">"datasetId"</span><span class="p">:</span> <span class="s2">"FAO_CAHD"</span><span class="p">}</span>    <span class="c1"># Esta vez la otra base</span>
 <span class="p">)</span>
+
+<span class="c1"># Comprobamos de nuevo que funcione la consulta</span>
 <span class="n">respuesta_cahd</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
 
+<span class="c1"># Construimos una tabla con una columna por base</span>
 <span class="n">indicadores</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-    <span class="s2">"FAO_CP"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">respuesta_cp</span><span class="o">.</span><span class="n">json</span><span class="p">()),</span>
-    <span class="s2">"FAO_CAHD"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">respuesta_cahd</span><span class="o">.</span><span class="n">json</span><span class="p">()),</span>
+    <span class="s2">"FAO_CP"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">respuesta_cp</span><span class="o">.</span><span class="n">json</span><span class="p">()),</span>       <span class="c1"># Convertimos la respuesta de FAO_CP en una columna de la tabla</span>
+    <span class="s2">"FAO_CAHD"</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">respuesta_cahd</span><span class="o">.</span><span class="n">json</span><span class="p">()),</span>   <span class="c1"># Lo mismo con FAO_CAHD</span>
 <span class="p">})</span>
-<span class="n">display</span><span class="p">(</span><span class="n">indicadores</span><span class="p">)</span>
+
+<span class="c1"># Mostramos la tabla sin el indice ni los NaN de las filas vacias</span>
+<span class="n">display</span><span class="p">(</span><span class="n">indicadores</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"index"</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8096,77 +8093,54 @@ a.anchor-link {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
+<style type="text/css">
 </style>
-<table border="1" class="dataframe">
+<table id="T_7f6fd">
 <thead>
-<tr style="text-align: right;">
-<th></th>
-<th>FAO_CP</th>
-<th>FAO_CAHD</th>
+<tr>
+<th class="col_heading level0 col0" id="T_7f6fd_level0_col0">FAO_CP</th>
+<th class="col_heading level0 col1" id="T_7f6fd_level0_col1">FAO_CAHD</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th>0</th>
-<td>FAO_CP_23012</td>
-<td>FAO_CAHD_7009</td>
+<td class="data row0 col0" id="T_7f6fd_row0_col0">FAO_CP_23012</td>
+<td class="data row0 col1" id="T_7f6fd_row0_col1">FAO_CAHD_7009</td>
 </tr>
 <tr>
-<th>1</th>
-<td>FAO_CP_23013</td>
-<td>FAO_CAHD_7012</td>
+<td class="data row1 col0" id="T_7f6fd_row1_col0">FAO_CP_23013</td>
+<td class="data row1 col1" id="T_7f6fd_row1_col1">FAO_CAHD_7012</td>
 </tr>
 <tr>
-<th>2</th>
-<td>FAO_CP_23014</td>
-<td>FAO_CAHD_7004</td>
+<td class="data row2 col0" id="T_7f6fd_row2_col0">FAO_CP_23014</td>
+<td class="data row2 col1" id="T_7f6fd_row2_col1">FAO_CAHD_7004</td>
 </tr>
 <tr>
-<th>3</th>
-<td>NaN</td>
-<td>FAO_CAHD_7011</td>
+<td class="data row3 col0" id="T_7f6fd_row3_col0"></td>
+<td class="data row3 col1" id="T_7f6fd_row3_col1">FAO_CAHD_7011</td>
 </tr>
 <tr>
-<th>4</th>
-<td>NaN</td>
-<td>FAO_CAHD_7010</td>
+<td class="data row4 col0" id="T_7f6fd_row4_col0"></td>
+<td class="data row4 col1" id="T_7f6fd_row4_col1">FAO_CAHD_7010</td>
 </tr>
 <tr>
-<th>5</th>
-<td>NaN</td>
-<td>FAO_CAHD_7008</td>
+<td class="data row5 col0" id="T_7f6fd_row5_col0"></td>
+<td class="data row5 col1" id="T_7f6fd_row5_col1">FAO_CAHD_7008</td>
 </tr>
 <tr>
-<th>6</th>
-<td>NaN</td>
-<td>FAO_CAHD_7005</td>
+<td class="data row6 col0" id="T_7f6fd_row6_col0"></td>
+<td class="data row6 col1" id="T_7f6fd_row6_col1">FAO_CAHD_7005</td>
 </tr>
 <tr>
-<th>7</th>
-<td>NaN</td>
-<td>FAO_CAHD_7006</td>
+<td class="data row7 col0" id="T_7f6fd_row7_col0"></td>
+<td class="data row7 col1" id="T_7f6fd_row7_col1">FAO_CAHD_7006</td>
 </tr>
 <tr>
-<th>8</th>
-<td>NaN</td>
-<td>FAO_CAHD_7007</td>
+<td class="data row8 col0" id="T_7f6fd_row8_col0"></td>
+<td class="data row8 col1" id="T_7f6fd_row8_col1">FAO_CAHD_7007</td>
 </tr>
 </tbody>
 </table>
-</div>
 </div>
 </div>
 </div>
@@ -8177,7 +8151,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>De esos indicadores elegimos solamente los tres necesarios para responder la pregunta:</p>
+<p><code>GET /indicators</code> devuelve los códigos, pero no sus nombres. Los nombres se obtienen del campo <code>series_description.name</code> que mostró la búsqueda anterior. De la lista elegimos tres indicadores para responder la pregunta:</p>
 <table>
 <thead>
 <tr>
@@ -8209,7 +8183,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.3-%C2%BFC%C3%B3mo-se-estructuran-los-datos?">1.3 ¿Cómo se estructuran los datos?<a class="anchor-link" href="#1.3-%C2%BFC%C3%B3mo-se-estructuran-los-datos?">¶</a></h2><p>Consultamos tres meses de inflación alimentaria de Argentina con <code>GET /data</code>. Así podemos ver los campos de una observación sin descargar toda la serie.</p>
+<h2 id="1.3-%C2%BFC%C3%B3mo-se-estructuran-los-datos?">1.3 ¿Cómo se estructuran los datos?<a class="anchor-link" href="#1.3-%C2%BFC%C3%B3mo-se-estructuran-los-datos?">¶</a></h2><p>Para ver cómo es una observación, consultamos tres meses de inflación alimentaria en Argentina con <code>GET /data</code>. Usamos pocos meses para que el ejemplo sea fácil de leer.</p>
 </div>
 </div>
 </div>
@@ -8220,7 +8194,8 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">parametros</span> <span class="o">=</span> <span class="p">{</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Elegimos la base, el indicador, el pais y el periodo</span>
+<span class="n">parametros</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"DATABASE_ID"</span><span class="p">:</span> <span class="s2">"FAO_CP"</span><span class="p">,</span>
     <span class="s2">"INDICATOR"</span><span class="p">:</span> <span class="s2">"FAO_CP_23014"</span><span class="p">,</span>
     <span class="s2">"REF_AREA"</span><span class="p">:</span> <span class="s2">"ARG"</span><span class="p">,</span>
@@ -8228,15 +8203,19 @@ a.anchor-link {
     <span class="s2">"timePeriodTo"</span><span class="p">:</span> <span class="s2">"2024-03-01"</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="n">respuesta</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">API</span> <span class="o">+</span> <span class="s2">"/data"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">parametros</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+<span class="c1"># Pedimos los datos a la API y comprobamos que la consulta funcione</span>
+<span class="n">respuesta</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">API</span> <span class="o">+</span> <span class="s2">"/data"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">parametros</span><span class="p">)</span>
 <span class="n">respuesta</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
 
+<span class="c1"># Convertimos las observaciones en una tabla</span>
 <span class="n">ejemplo</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">respuesta</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"value"</span><span class="p">])</span>
+
+<span class="c1"># Elegimos los campos que ayudan a entender cada observacion</span>
 <span class="n">columnas</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"DATABASE_ID"</span><span class="p">,</span> <span class="s2">"INDICATOR"</span><span class="p">,</span> <span class="s2">"REF_AREA"</span><span class="p">,</span> <span class="s2">"TIME_PERIOD"</span><span class="p">,</span>
     <span class="s2">"OBS_VALUE"</span><span class="p">,</span> <span class="s2">"FREQ"</span><span class="p">,</span> <span class="s2">"UNIT_MEASURE"</span><span class="p">,</span> <span class="s2">"OBS_STATUS"</span>
 <span class="p">]</span>
-<span class="n">display</span><span class="p">(</span><span class="n">ejemplo</span><span class="p">[</span><span class="n">columnas</span><span class="p">])</span>
+<span class="n">display</span><span class="p">(</span><span class="n">ejemplo</span><span class="p">[</span><span class="n">columnas</span><span class="p">]</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"index"</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8248,71 +8227,54 @@ a.anchor-link {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
+<style type="text/css">
 </style>
-<table border="1" class="dataframe">
+<table id="T_700d7">
 <thead>
-<tr style="text-align: right;">
-<th></th>
-<th>DATABASE_ID</th>
-<th>INDICATOR</th>
-<th>REF_AREA</th>
-<th>TIME_PERIOD</th>
-<th>OBS_VALUE</th>
-<th>FREQ</th>
-<th>UNIT_MEASURE</th>
-<th>OBS_STATUS</th>
+<tr>
+<th class="col_heading level0 col0" id="T_700d7_level0_col0">DATABASE_ID</th>
+<th class="col_heading level0 col1" id="T_700d7_level0_col1">INDICATOR</th>
+<th class="col_heading level0 col2" id="T_700d7_level0_col2">REF_AREA</th>
+<th class="col_heading level0 col3" id="T_700d7_level0_col3">TIME_PERIOD</th>
+<th class="col_heading level0 col4" id="T_700d7_level0_col4">OBS_VALUE</th>
+<th class="col_heading level0 col5" id="T_700d7_level0_col5">FREQ</th>
+<th class="col_heading level0 col6" id="T_700d7_level0_col6">UNIT_MEASURE</th>
+<th class="col_heading level0 col7" id="T_700d7_level0_col7">OBS_STATUS</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th>0</th>
-<td>FAO_CP</td>
-<td>FAO_CP_23014</td>
-<td>ARG</td>
-<td>2024-01-01</td>
-<td>296.184906</td>
-<td>M</td>
-<td>PT</td>
-<td>A</td>
+<td class="data row0 col0" id="T_700d7_row0_col0">FAO_CP</td>
+<td class="data row0 col1" id="T_700d7_row0_col1">FAO_CP_23014</td>
+<td class="data row0 col2" id="T_700d7_row0_col2">ARG</td>
+<td class="data row0 col3" id="T_700d7_row0_col3">2024-01-01</td>
+<td class="data row0 col4" id="T_700d7_row0_col4">296.184906</td>
+<td class="data row0 col5" id="T_700d7_row0_col5">M</td>
+<td class="data row0 col6" id="T_700d7_row0_col6">PT</td>
+<td class="data row0 col7" id="T_700d7_row0_col7">A</td>
 </tr>
 <tr>
-<th>1</th>
-<td>FAO_CP</td>
-<td>FAO_CP_23014</td>
-<td>ARG</td>
-<td>2024-02-01</td>
-<td>303.823456</td>
-<td>M</td>
-<td>PT</td>
-<td>A</td>
+<td class="data row1 col0" id="T_700d7_row1_col0">FAO_CP</td>
+<td class="data row1 col1" id="T_700d7_row1_col1">FAO_CP_23014</td>
+<td class="data row1 col2" id="T_700d7_row1_col2">ARG</td>
+<td class="data row1 col3" id="T_700d7_row1_col3">2024-02-01</td>
+<td class="data row1 col4" id="T_700d7_row1_col4">303.823456</td>
+<td class="data row1 col5" id="T_700d7_row1_col5">M</td>
+<td class="data row1 col6" id="T_700d7_row1_col6">PT</td>
+<td class="data row1 col7" id="T_700d7_row1_col7">A</td>
 </tr>
 <tr>
-<th>2</th>
-<td>FAO_CP</td>
-<td>FAO_CP_23014</td>
-<td>ARG</td>
-<td>2024-03-01</td>
-<td>308.269775</td>
-<td>M</td>
-<td>PT</td>
-<td>A</td>
+<td class="data row2 col0" id="T_700d7_row2_col0">FAO_CP</td>
+<td class="data row2 col1" id="T_700d7_row2_col1">FAO_CP_23014</td>
+<td class="data row2 col2" id="T_700d7_row2_col2">ARG</td>
+<td class="data row2 col3" id="T_700d7_row2_col3">2024-03-01</td>
+<td class="data row2 col4" id="T_700d7_row2_col4">308.269775</td>
+<td class="data row2 col5" id="T_700d7_row2_col5">M</td>
+<td class="data row2 col6" id="T_700d7_row2_col6">PT</td>
+<td class="data row2 col7" id="T_700d7_row2_col7">A</td>
 </tr>
 </tbody>
 </table>
-</div>
 </div>
 </div>
 </div>
@@ -8323,7 +8285,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Los campos principales son:</p>
+<p>Cada fila representa un valor de un indicador para un país y un período. La temática se identifica con <code>DATABASE_ID</code> e <code>INDICATOR</code>; el país con <code>REF_AREA</code>; el tiempo con <code>TIME_PERIOD</code>; y el valor con <code>OBS_VALUE</code>.</p>
 <table>
 <thead>
 <tr>
@@ -8366,7 +8328,7 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<p>Con esto quedan respondidos los tres incisos del primer punto de la consigna.</p>
+<p>Con esto respondemos los tres incisos del punto 1 de la consigna.</p>
 </div>
 </div>
 </div>
@@ -8376,7 +8338,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="2.-Visualizaciones">2. Visualizaciones<a class="anchor-link" href="#2.-Visualizaciones">¶</a></h1><p>Descargamos los tres indicadores elegidos para Argentina y ocho países de Latinoamérica entre 2017 y 2025. La función siguiente repite el mismo <code>GET /data</code> para cada país y junta las respuestas en una tabla.</p>
+<h1 id="2.-Visualizaciones">2. Visualizaciones<a class="anchor-link" href="#2.-Visualizaciones">¶</a></h1><p>Elegimos Argentina y otros ocho países latinoamericanos para una comparación regional manejable. Pedimos datos entre 2017 y 2025; cada indicador puede tener menos años disponibles. Usamos los tres indicadores seleccionados en 1.2 y repetimos <code>GET /data</code> para cada país.</p>
 </div>
 </div>
 </div>
@@ -8387,35 +8349,49 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">paises</span> <span class="o">=</span> <span class="p">{</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Elegimos los paises para el trabajo</span>
+<span class="c1"># Las claves son los codigos que usa la API, los nombres sirven para mostrarlos</span>
+<span class="n">paises</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"ARG"</span><span class="p">:</span> <span class="s2">"Argentina"</span><span class="p">,</span> <span class="s2">"BOL"</span><span class="p">:</span> <span class="s2">"Bolivia"</span><span class="p">,</span> <span class="s2">"BRA"</span><span class="p">:</span> <span class="s2">"Brasil"</span><span class="p">,</span>
     <span class="s2">"CHL"</span><span class="p">:</span> <span class="s2">"Chile"</span><span class="p">,</span> <span class="s2">"COL"</span><span class="p">:</span> <span class="s2">"Colombia"</span><span class="p">,</span> <span class="s2">"MEX"</span><span class="p">:</span> <span class="s2">"México"</span><span class="p">,</span>
     <span class="s2">"PRY"</span><span class="p">:</span> <span class="s2">"Paraguay"</span><span class="p">,</span> <span class="s2">"PER"</span><span class="p">:</span> <span class="s2">"Perú"</span><span class="p">,</span> <span class="s2">"URY"</span><span class="p">:</span> <span class="s2">"Uruguay"</span><span class="p">,</span>
 <span class="p">}</span>
 
+<span class="c1"># Definimos una funcion para no repetir la misma consulta con cada indicador</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">descargar_serie</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">indicador</span><span class="p">):</span>
-    <span class="n">filas</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">filas</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Aca juntamos todas las observaciones recibidas</span>
+
+    <span class="c1"># Recorremos los codigos de pais del diccionario</span>
     <span class="k">for</span> <span class="n">codigo</span> <span class="ow">in</span> <span class="n">paises</span><span class="p">:</span>
+        <span class="c1"># Preparamos los filtros que pide GET /data</span>
         <span class="n">parametros</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s2">"DATABASE_ID"</span><span class="p">:</span> <span class="n">base</span><span class="p">,</span>
-            <span class="s2">"INDICATOR"</span><span class="p">:</span> <span class="n">indicador</span><span class="p">,</span>
-            <span class="s2">"REF_AREA"</span><span class="p">:</span> <span class="n">codigo</span><span class="p">,</span>
-            <span class="s2">"timePeriodFrom"</span><span class="p">:</span> <span class="s2">"2017-01-01"</span><span class="p">,</span>
-            <span class="s2">"timePeriodTo"</span><span class="p">:</span> <span class="s2">"2025-12-31"</span><span class="p">,</span>
+            <span class="s2">"DATABASE_ID"</span><span class="p">:</span> <span class="n">base</span><span class="p">,</span>                <span class="c1"># Base de datos</span>
+            <span class="s2">"INDICATOR"</span><span class="p">:</span> <span class="n">indicador</span><span class="p">,</span>             <span class="c1"># Indicador dentro de la base</span>
+            <span class="s2">"REF_AREA"</span><span class="p">:</span> <span class="n">codigo</span><span class="p">,</span>                 <span class="c1"># Pais de esta vuelta del recorrido</span>
+            <span class="s2">"timePeriodFrom"</span><span class="p">:</span> <span class="s2">"2017-01-01"</span><span class="p">,</span>     <span class="c1"># Inicio del periodo elegido</span>
+            <span class="s2">"timePeriodTo"</span><span class="p">:</span> <span class="s2">"2025-12-31"</span><span class="p">,</span>       <span class="c1"># Fin del periodo elegido</span>
         <span class="p">}</span>
-        <span class="n">respuesta</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">API</span> <span class="o">+</span> <span class="s2">"/data"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">parametros</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
-        <span class="n">respuesta</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+
+        <span class="c1"># Consultamos los datos con esos filtros</span>
+        <span class="n">respuesta</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">API</span> <span class="o">+</span> <span class="s2">"/data"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">parametros</span><span class="p">)</span>
+        <span class="n">respuesta</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>  <span class="c1"># Si la API devuelve un error, detenemos la ejecucion</span>
+
+        <span class="c1"># "value" contiene las observaciones, extend las agrega a la lista</span>
         <span class="n">filas</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">respuesta</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"value"</span><span class="p">])</span>
+
+    <span class="c1"># Convertimos todas las observaciones reunidas en una tabla de pandas</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">filas</span><span class="p">)</span>
 
+<span class="c1"># Usamos la misma funcion para descargar los tres indicadores elegidos en 1.2</span>
 <span class="n">inflacion</span> <span class="o">=</span> <span class="n">descargar_serie</span><span class="p">(</span><span class="s2">"FAO_CP"</span><span class="p">,</span> <span class="s2">"FAO_CP_23014"</span><span class="p">)</span>
 <span class="n">costo</span> <span class="o">=</span> <span class="n">descargar_serie</span><span class="p">(</span><span class="s2">"FAO_CAHD"</span><span class="p">,</span> <span class="s2">"FAO_CAHD_7004"</span><span class="p">)</span>
 <span class="n">sin_acceso</span> <span class="o">=</span> <span class="n">descargar_serie</span><span class="p">(</span><span class="s2">"FAO_CAHD"</span><span class="p">,</span> <span class="s2">"FAO_CAHD_7005"</span><span class="p">)</span>
 
+<span class="c1"># Mostramos cuantas observaciones se descargaron de cada indicador</span>
 <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="s2">"serie"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"inflación"</span><span class="p">,</span> <span class="s2">"costo"</span><span class="p">,</span> <span class="s2">"sin acceso"</span><span class="p">],</span>
     <span class="s2">"observaciones"</span><span class="p">:</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">inflacion</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">costo</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">sin_acceso</span><span class="p">)],</span>
-<span class="p">}))</span>
+<span class="p">})</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"index"</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8427,47 +8403,30 @@ a.anchor-link {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
+<style type="text/css">
 </style>
-<table border="1" class="dataframe">
+<table id="T_ca68c">
 <thead>
-<tr style="text-align: right;">
-<th></th>
-<th>serie</th>
-<th>observaciones</th>
+<tr>
+<th class="col_heading level0 col0" id="T_ca68c_level0_col0">serie</th>
+<th class="col_heading level0 col1" id="T_ca68c_level0_col1">observaciones</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th>0</th>
-<td>inflación</td>
-<td>972</td>
+<td class="data row0 col0" id="T_ca68c_row0_col0">inflación</td>
+<td class="data row0 col1" id="T_ca68c_row0_col1">972</td>
 </tr>
 <tr>
-<th>1</th>
-<td>costo</td>
-<td>136</td>
+<td class="data row1 col0" id="T_ca68c_row1_col0">costo</td>
+<td class="data row1 col1" id="T_ca68c_row1_col1">136</td>
 </tr>
 <tr>
-<th>2</th>
-<td>sin acceso</td>
-<td>64</td>
+<td class="data row2 col0" id="T_ca68c_row2_col0">sin acceso</td>
+<td class="data row2 col1" id="T_ca68c_row2_col1">64</td>
 </tr>
 </tbody>
 </table>
-</div>
 </div>
 </div>
 </div>
@@ -8478,7 +8437,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Preparamos tres tablas. Para Argentina usamos el costo en pesos por persona por día. Para comparar países usamos dólares internacionales PPP, que permiten una comparación más justa.</p>
+<p>Preparamos tres tablas para los gráficos. Para Argentina usamos el costo en pesos por persona por día (<code>XDC_PS_D</code>). Para comparar países usamos dólares internacionales PPP por persona por día (<code>PPP_PS_D</code>). Son unidades distintas y por eso van en gráficos separados.</p>
 </div>
 </div>
 </div>
@@ -8489,37 +8448,61 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">inflacion_argentina</span> <span class="o">=</span> <span class="n">inflacion</span><span class="p">[</span><span class="n">inflacion</span><span class="p">[</span><span class="s2">"REF_AREA"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ARG"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Nos quedamos solo con las observaciones de inflacion de Argentina</span>
+<span class="n">inflacion_argentina</span> <span class="o">=</span> <span class="n">inflacion</span><span class="p">[</span><span class="n">inflacion</span><span class="p">[</span><span class="s2">"REF_AREA"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ARG"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="c1"># Convertimos el periodo en una fecha que pueda usar el grafico</span>
 <span class="n">inflacion_argentina</span><span class="p">[</span><span class="s2">"fecha"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">inflacion_argentina</span><span class="p">[</span><span class="s2">"TIME_PERIOD"</span><span class="p">])</span>
+
+<span class="c1"># Convertimos el valor observado en un numero</span>
 <span class="n">inflacion_argentina</span><span class="p">[</span><span class="s2">"inflacion"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">inflacion_argentina</span><span class="p">[</span><span class="s2">"OBS_VALUE"</span><span class="p">])</span>
+
+<span class="c1"># Dejamos solo las columnas necesarias y ordenamos por fecha</span>
 <span class="n">inflacion_argentina</span> <span class="o">=</span> <span class="n">inflacion_argentina</span><span class="p">[[</span><span class="s2">"fecha"</span><span class="p">,</span> <span class="s2">"inflacion"</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"fecha"</span><span class="p">)</span>
 
+
+<span class="c1"># Elegimos el costo de Argentina expresado en moneda local por persona por dia</span>
 <span class="n">costo_argentina</span> <span class="o">=</span> <span class="n">costo</span><span class="p">[</span>
-    <span class="p">(</span><span class="n">costo</span><span class="p">[</span><span class="s2">"REF_AREA"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ARG"</span><span class="p">)</span> <span class="o">&amp;</span>
-    <span class="p">(</span><span class="n">costo</span><span class="p">[</span><span class="s2">"UNIT_MEASURE"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"XDC_PS_D"</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">costo</span><span class="p">[</span><span class="s2">"REF_AREA"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ARG"</span><span class="p">)</span> <span class="o">&amp;</span>             <span class="c1"># Solo Argentina</span>
+    <span class="p">(</span><span class="n">costo</span><span class="p">[</span><span class="s2">"UNIT_MEASURE"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"XDC_PS_D"</span><span class="p">)</span>      <span class="c1"># Costo en moneda local por persona por dia</span>
 <span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="c1"># Convertimos el periodo en un año numerico</span>
 <span class="n">costo_argentina</span><span class="p">[</span><span class="s2">"anio"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">costo_argentina</span><span class="p">[</span><span class="s2">"TIME_PERIOD"</span><span class="p">])</span>
+
+<span class="c1"># Convertimos el costo observado en un numero</span>
 <span class="n">costo_argentina</span><span class="p">[</span><span class="s2">"costo_pesos_dia"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">costo_argentina</span><span class="p">[</span><span class="s2">"OBS_VALUE"</span><span class="p">])</span>
+
+<span class="c1"># Dejamos las columnas que usara el grafico y ordenamos por año</span>
 <span class="n">costo_argentina</span> <span class="o">=</span> <span class="n">costo_argentina</span><span class="p">[[</span><span class="s2">"anio"</span><span class="p">,</span> <span class="s2">"costo_pesos_dia"</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"anio"</span><span class="p">)</span>
 
-<span class="n">costo_ppp</span> <span class="o">=</span> <span class="n">costo</span><span class="p">[</span><span class="n">costo</span><span class="p">[</span><span class="s2">"UNIT_MEASURE"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"PPP_PS_D"</span><span class="p">][</span>
-    <span class="p">[</span><span class="s2">"REF_AREA"</span><span class="p">,</span> <span class="s2">"TIME_PERIOD"</span><span class="p">,</span> <span class="s2">"OBS_VALUE"</span><span class="p">]</span>
-<span class="p">]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"OBS_VALUE"</span><span class="p">:</span> <span class="s2">"costo_ppp_dia"</span><span class="p">})</span>
 
+<span class="c1"># Para comparar paises, elegimos el costo expresado en dolares internacionales PPP</span>
+<span class="n">costo_ppp</span> <span class="o">=</span> <span class="n">costo</span><span class="p">[</span><span class="n">costo</span><span class="p">[</span><span class="s2">"UNIT_MEASURE"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"PPP_PS_D"</span><span class="p">][</span>
+    <span class="p">[</span><span class="s2">"REF_AREA"</span><span class="p">,</span> <span class="s2">"TIME_PERIOD"</span><span class="p">,</span> <span class="s2">"OBS_VALUE"</span><span class="p">]</span>   <span class="c1"># Pais, año y valor</span>
+<span class="p">]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"OBS_VALUE"</span><span class="p">:</span> <span class="s2">"costo_ppp_dia"</span><span class="p">})</span>  <span class="c1"># Damos un nombre mas claro al valor</span>
+
+<span class="c1"># Tomamos el porcentaje de poblacion que no puede pagar la dieta</span>
 <span class="n">porcentaje</span> <span class="o">=</span> <span class="n">sin_acceso</span><span class="p">[[</span><span class="s2">"REF_AREA"</span><span class="p">,</span> <span class="s2">"TIME_PERIOD"</span><span class="p">,</span> <span class="s2">"OBS_VALUE"</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
     <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"OBS_VALUE"</span><span class="p">:</span> <span class="s2">"sin_acceso_porcentaje"</span><span class="p">}</span>
 <span class="p">)</span>
 
+<span class="c1"># Unimos costo y porcentaje cuando corresponden al mismo pais y año</span>
 <span class="n">regional</span> <span class="o">=</span> <span class="n">costo_ppp</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">porcentaje</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"REF_AREA"</span><span class="p">,</span> <span class="s2">"TIME_PERIOD"</span><span class="p">])</span>
+
+<span class="c1"># Cambiamos los codigos de pais por sus nombres, usando el diccionario paises</span>
 <span class="n">regional</span><span class="p">[</span><span class="s2">"pais"</span><span class="p">]</span> <span class="o">=</span> <span class="n">regional</span><span class="p">[</span><span class="s2">"REF_AREA"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">paises</span><span class="p">)</span>
+
+<span class="c1"># Convertimos el año y los dos valores en numeros</span>
 <span class="n">regional</span><span class="p">[</span><span class="s2">"anio"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">regional</span><span class="p">[</span><span class="s2">"TIME_PERIOD"</span><span class="p">])</span>
 <span class="n">regional</span><span class="p">[</span><span class="s2">"costo_ppp_dia"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">regional</span><span class="p">[</span><span class="s2">"costo_ppp_dia"</span><span class="p">])</span>
 <span class="n">regional</span><span class="p">[</span><span class="s2">"sin_acceso_porcentaje"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">regional</span><span class="p">[</span><span class="s2">"sin_acceso_porcentaje"</span><span class="p">])</span>
 
+<span class="c1"># Mostramos cuantas filas tiene cada tabla preparada para los graficos</span>
 <span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
     <span class="s2">"tabla"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Inflación Argentina"</span><span class="p">,</span> <span class="s2">"Costo Argentina"</span><span class="p">,</span> <span class="s2">"Comparación regional"</span><span class="p">],</span>
     <span class="s2">"filas"</span><span class="p">:</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">inflacion_argentina</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">costo_argentina</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">regional</span><span class="p">)],</span>
-<span class="p">}))</span>
+<span class="p">})</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">hide</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"index"</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8531,47 +8514,30 @@ a.anchor-link {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
+<style type="text/css">
 </style>
-<table border="1" class="dataframe">
+<table id="T_58e8e">
 <thead>
-<tr style="text-align: right;">
-<th></th>
-<th>tabla</th>
-<th>filas</th>
+<tr>
+<th class="col_heading level0 col0" id="T_58e8e_level0_col0">tabla</th>
+<th class="col_heading level0 col1" id="T_58e8e_level0_col1">filas</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th>0</th>
-<td>Inflación Argentina</td>
-<td>108</td>
+<td class="data row0 col0" id="T_58e8e_row0_col0">Inflación Argentina</td>
+<td class="data row0 col1" id="T_58e8e_row0_col1">108</td>
 </tr>
 <tr>
-<th>1</th>
-<td>Costo Argentina</td>
-<td>8</td>
+<td class="data row1 col0" id="T_58e8e_row1_col0">Costo Argentina</td>
+<td class="data row1 col1" id="T_58e8e_row1_col1">8</td>
 </tr>
 <tr>
-<th>2</th>
-<td>Comparación regional</td>
-<td>64</td>
+<td class="data row2 col0" id="T_58e8e_row2_col0">Comparación regional</td>
+<td class="data row2 col1" id="T_58e8e_row2_col1">64</td>
 </tr>
 </tbody>
 </table>
-</div>
 </div>
 </div>
 </div>
@@ -8582,7 +8548,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Data360 no devuelve para Argentina el indicador de población sin acceso. Por eso Argentina aparece en los dos primeros gráficos, pero no en la comparación regional. No completamos ese dato con una estimación propia.</p>
+<p>La tabla regional une costo y porcentaje solo cuando hay datos del mismo país y año. Data360 no devuelve el porcentaje de población sin acceso para Argentina. Por eso Argentina aparece en los dos primeros gráficos, pero no en el tercero. No estimamos ese dato.</p>
 </div>
 </div>
 </div>
@@ -8592,7 +8558,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Visualizaci%C3%B3n-1---Inflaci%C3%B3n-alimentaria-en-Argentina">Visualización 1 - Inflación alimentaria en Argentina<a class="anchor-link" href="#Visualizaci%C3%B3n-1---Inflaci%C3%B3n-alimentaria-en-Argentina">¶</a></h2>
+<h2 id="Visualizaci%C3%B3n-1---Inflaci%C3%B3n-alimentaria-en-Argentina">Visualización 1 - Inflación alimentaria en Argentina<a class="anchor-link" href="#Visualizaci%C3%B3n-1---Inflaci%C3%B3n-alimentaria-en-Argentina">¶</a></h2><p>Usamos una línea porque la inflación alimentaria tiene datos mensuales y queremos mostrar cómo cambia a lo largo del tiempo.</p>
 </div>
 </div>
 </div>
@@ -8603,10 +8569,11 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">inflacion_argentina</span><span class="p">)</span><span class="o">.</span><span class="n">mark_line</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#b23a48"</span><span class="p">,</span> <span class="n">strokeWidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
-    <span class="n">x</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="s2">"fecha:T"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Fecha"</span><span class="p">),</span>
-    <span class="n">y</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span><span class="s2">"inflacion:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Inflación interanual de alimentos (%)"</span><span class="p">),</span>
-    <span class="n">tooltip</span><span class="o">=</span><span class="p">[</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Usamos la tabla de inflacion mensual de Argentina y dibujamos una linea</span>
+<span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">inflacion_argentina</span><span class="p">)</span><span class="o">.</span><span class="n">mark_line</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#b23a48"</span><span class="p">,</span> <span class="n">strokeWidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="s2">"fecha:T"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Fecha"</span><span class="p">),</span>  <span class="c1"># Eje horizontal: mes</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span><span class="s2">"inflacion:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Inflación interanual de alimentos (%)"</span><span class="p">),</span>  <span class="c1"># Eje vertical: porcentaje</span>
+    <span class="n">tooltip</span><span class="o">=</span><span class="p">[</span>  <span class="c1"># Datos que aparecen al pasar el cursor</span>
         <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"fecha:T"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Mes"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"%m/%Y"</span><span class="p">),</span>
         <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"inflacion:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Inflación"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">".1f"</span><span class="p">),</span>
     <span class="p">],</span>
@@ -8703,7 +8670,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>La inflación alimentaria se aceleró hasta alcanzar su nivel más alto en 2024 y luego comenzó a desacelerarse.</p>
+<p>La inflación alimentaria alcanzó su pico en 2024 y después se desaceleró. Que la tasa baje significa que los precios aumentan más lentamente, no que vuelvan a bajar.</p>
 </div>
 </div>
 </div>
@@ -8713,7 +8680,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Visualizaci%C3%B3n-2---Costo-de-una-dieta-saludable-en-Argentina">Visualización 2 - Costo de una dieta saludable en Argentina<a class="anchor-link" href="#Visualizaci%C3%B3n-2---Costo-de-una-dieta-saludable-en-Argentina">¶</a></h2>
+<h2 id="Visualizaci%C3%B3n-2---Costo-de-una-dieta-saludable-en-Argentina">Visualización 2 - Costo de una dieta saludable en Argentina<a class="anchor-link" href="#Visualizaci%C3%B3n-2---Costo-de-una-dieta-saludable-en-Argentina">¶</a></h2><p>Mostramos el costo por año en pesos corrientes. La línea une los años y los puntos permiten identificar cada observación anual.</p>
 </div>
 </div>
 </div>
@@ -8724,12 +8691,13 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">costo_argentina</span><span class="p">)</span><span class="o">.</span><span class="n">mark_line</span><span class="p">(</span>
-    <span class="n">point</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2a6f97"</span><span class="p">,</span> <span class="n">strokeWidth</span><span class="o">=</span><span class="mi">2</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Usamos el costo anual de Argentina en pesos por persona por dia</span>
+<span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">costo_argentina</span><span class="p">)</span><span class="o">.</span><span class="n">mark_line</span><span class="p">(</span>
+    <span class="n">point</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2a6f97"</span><span class="p">,</span> <span class="n">strokeWidth</span><span class="o">=</span><span class="mi">2</span>  <span class="c1"># Linea con un punto por año</span>
 <span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
-    <span class="n">x</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="s2">"anio:O"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Año"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Axis</span><span class="p">(</span><span class="n">labelAngle</span><span class="o">=</span><span class="mi">0</span><span class="p">)),</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="s2">"anio:O"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Año"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Axis</span><span class="p">(</span><span class="n">labelAngle</span><span class="o">=</span><span class="mi">0</span><span class="p">)),</span>  <span class="c1"># Años horizontales</span>
     <span class="n">y</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span><span class="s2">"costo_pesos_dia:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Pesos por persona por día"</span><span class="p">),</span>
-    <span class="n">tooltip</span><span class="o">=</span><span class="p">[</span>
+    <span class="n">tooltip</span><span class="o">=</span><span class="p">[</span>  <span class="c1"># Año y costo al pasar el cursor</span>
         <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"anio:O"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Año"</span><span class="p">),</span>
         <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"costo_pesos_dia:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Costo diario"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">",.2f"</span><span class="p">),</span>
     <span class="p">],</span>
@@ -8826,7 +8794,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>El costo está expresado en pesos corrientes. Sirve para ver la evolución nominal dentro de Argentina, pero no para comparar países.</p>
+<p>El costo en pesos corrientes aumentó entre 2018 y 2025. Este gráfico muestra valores nominales: no descuenta la inflación ni permite comparar directamente con los otros países.</p>
 </div>
 </div>
 </div>
@@ -8836,7 +8804,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Visualizaci%C3%B3n-3---Costo-y-falta-de-acceso-en-Latinoam%C3%A9rica">Visualización 3 - Costo y falta de acceso en Latinoamérica<a class="anchor-link" href="#Visualizaci%C3%B3n-3---Costo-y-falta-de-acceso-en-Latinoam%C3%A9rica">¶</a></h2><p>Cada punto representa un país en el último año común disponible. El eje horizontal usa dólares internacionales PPP por persona por día y el vertical muestra el porcentaje de población que no puede pagar la dieta.</p>
+<h2 id="Visualizaci%C3%B3n-3---Costo-y-falta-de-acceso-en-Latinoam%C3%A9rica">Visualización 3 - Costo y falta de acceso en Latinoamérica<a class="anchor-link" href="#Visualizaci%C3%B3n-3---Costo-y-falta-de-acceso-en-Latinoam%C3%A9rica">¶</a></h2><p>Cada punto representa un país en el último año con datos de costo y falta de acceso. El eje horizontal muestra el costo en dólares internacionales PPP por persona por día; el vertical, el porcentaje de población que no puede pagar la dieta.</p>
 </div>
 </div>
 </div>
@@ -8847,22 +8815,25 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">ultimo_anio</span> <span class="o">=</span> <span class="n">regional</span><span class="p">[</span><span class="s2">"anio"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Elegimos el ultimo año en el que hay costo y porcentaje para comparar</span>
+<span class="n">ultimo_anio</span> <span class="o">=</span> <span class="n">regional</span><span class="p">[</span><span class="s2">"anio"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
 <span class="n">regional_ultimo</span> <span class="o">=</span> <span class="n">regional</span><span class="p">[</span><span class="n">regional</span><span class="p">[</span><span class="s2">"anio"</span><span class="p">]</span> <span class="o">==</span> <span class="n">ultimo_anio</span><span class="p">]</span>
 
+<span class="c1"># Preparamos los dos ejes del grafico de puntos</span>
 <span class="n">base</span> <span class="o">=</span> <span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">regional_ultimo</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
     <span class="n">x</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span>
-        <span class="s2">"costo_ppp_dia:Q"</span><span class="p">,</span>
+        <span class="s2">"costo_ppp_dia:Q"</span><span class="p">,</span>  <span class="c1"># Eje horizontal: costo comparable entre paises</span>
         <span class="n">title</span><span class="o">=</span><span class="s2">"Costo de una dieta saludable (dólares PPP por día)"</span><span class="p">,</span>
-        <span class="n">scale</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="n">zero</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
+        <span class="n">scale</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="n">zero</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>  <span class="c1"># Mostramos el rango donde estan los datos</span>
     <span class="p">),</span>
     <span class="n">y</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span>
-        <span class="s2">"sin_acceso_porcentaje:Q"</span><span class="p">,</span>
+        <span class="s2">"sin_acceso_porcentaje:Q"</span><span class="p">,</span>  <span class="c1"># Eje vertical: porcentaje sin acceso</span>
         <span class="n">title</span><span class="o">=</span><span class="s2">"Población que no puede pagarla (%)"</span><span class="p">,</span>
         <span class="n">scale</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Scale</span><span class="p">(</span><span class="n">zero</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span>
     <span class="p">),</span>
 <span class="p">)</span>
 
+<span class="c1"># Cada circulo representa un pais y muestra sus valores al pasar el cursor</span>
 <span class="n">puntos</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">mark_circle</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2a6f97"</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
     <span class="n">tooltip</span><span class="o">=</span><span class="p">[</span>
         <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"pais:N"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"País"</span><span class="p">),</span>
@@ -8870,8 +8841,11 @@ a.anchor-link {
         <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"sin_acceso_porcentaje:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Sin acceso"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">".1f"</span><span class="p">),</span>
     <span class="p">]</span>
 <span class="p">)</span>
+
+<span class="c1"># Agregamos el codigo de cada pais al lado de su punto</span>
 <span class="n">etiquetas</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">mark_text</span><span class="p">(</span><span class="n">dx</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">"REF_AREA:N"</span><span class="p">)</span>
 
+<span class="c1"># Sumamos puntos y etiquetas en un mismo grafico</span>
 <span class="p">(</span><span class="n">puntos</span> <span class="o">+</span> <span class="n">etiquetas</span><span class="p">)</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span>
     <span class="n">width</span><span class="o">=</span><span class="mi">760</span><span class="p">,</span>
     <span class="n">height</span><span class="o">=</span><span class="mi">420</span><span class="p">,</span>
@@ -8965,7 +8939,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>El precio no explica por sí solo la accesibilidad. Países con costos diarios parecidos pueden tener porcentajes muy diferentes de población sin acceso, porque también influyen los ingresos, la pobreza y las políticas sociales. El gráfico muestra una relación, no una causa.</p>
+<p>Países con costos diarios parecidos pueden tener porcentajes diferentes de población sin acceso. La capacidad de pagar la dieta también puede depender de los ingresos y su distribución, que no medimos en este gráfico. La comparación muestra una relación, no una causa.</p>
 </div>
 </div>
 </div>
@@ -8975,9 +8949,9 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="3.-Historia-basada-en-los-datos">3. Historia basada en los datos<a class="anchor-link" href="#3.-Historia-basada-en-los-datos">¶</a></h1><h2 id="Una-dieta-saludable-se-encareci%C3%B3,-pero-el-acceso-tambi%C3%A9n-depende-de-los-ingresos">Una dieta saludable se encareció, pero el acceso también depende de los ingresos<a class="anchor-link" href="#Una-dieta-saludable-se-encareci%C3%B3,-pero-el-acceso-tambi%C3%A9n-depende-de-los-ingresos">¶</a></h2><p>En Argentina, la inflación alimentaria alcanzó su máximo del período en 2024. Al mismo tiempo, el costo nominal de una dieta saludable aumentó con fuerza entre 2018 y 2025. Ambos indicadores muestran una presión creciente sobre el presupuesto destinado a alimentos, aunque tienen frecuencias y unidades diferentes.</p>
-<p>La comparación latinoamericana agrega otra dimensión: un costo alto no produce automáticamente el mismo nivel de falta de acceso en todos los países. La capacidad para pagar una dieta saludable también depende del nivel y la distribución de los ingresos.</p>
-<p>Argentina no aparece en el tercer gráfico porque Data360 no publica ese indicador para el país. Esa ausencia se presenta como una limitación y no se reemplaza con un cálculo propio.</p>
+<h1 id="3.-Historia-basada-en-los-datos">3. Historia basada en los datos<a class="anchor-link" href="#3.-Historia-basada-en-los-datos">¶</a></h1><h2 id="Una-dieta-saludable-se-encareci%C3%B3,-pero-el-acceso-tambi%C3%A9n-depende-de-los-ingresos">Una dieta saludable se encareció, pero el acceso también depende de los ingresos<a class="anchor-link" href="#Una-dieta-saludable-se-encareci%C3%B3,-pero-el-acceso-tambi%C3%A9n-depende-de-los-ingresos">¶</a></h2><p>En Argentina, la inflación alimentaria alcanzó su pico del período en 2024 y luego se desaceleró. El costo nominal de una dieta saludable aumentó entre 2018 y 2025. Son dos series con unidades y frecuencias diferentes, por lo que las mostramos por separado.</p>
+<p>La comparación latinoamericana muestra que países con costos parecidos pueden tener porcentajes distintos de población que no puede pagar la dieta. Esto sugiere que el precio no alcanza para explicar el acceso; los ingresos podrían ser otro factor, aunque no los analizamos aquí.</p>
+<p>Argentina no aparece en el tercer gráfico porque Data360 no publica para el país el indicador de población sin acceso. Dejamos esa ausencia como una limitación y no completamos el dato con una estimación propia.</p>
 </div>
 </div>
 </div>
@@ -8988,13 +8962,13 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Alcance-y-limitaciones">Alcance y limitaciones<a class="anchor-link" href="#Alcance-y-limitaciones">¶</a></h2><ul>
-<li>La inflación alimentaria es mensual e interanual; el costo y la accesibilidad son anuales.</li>
-<li>El costo argentino está expresado en pesos corrientes.</li>
-<li>La comparación regional utiliza dólares PPP.</li>
+<li>La inflación alimentaria es mensual e interanual; el costo y la falta de acceso son anuales.</li>
+<li>El costo argentino está expresado en pesos corrientes y no está ajustado por inflación.</li>
+<li>La comparación regional utiliza dólares PPP y solo países con datos para ambos indicadores.</li>
 <li>La relación observada no demuestra causalidad.</li>
 <li>Argentina no tiene observaciones para <code>FAO_CAHD_7005</code>.</li>
 </ul>
-<p>Todas las tablas y gráficos se generan con consultas a la nueva API Data360.</p>
+<p>Todas las tablas y gráficos se generan a partir de consultas a la API Data360.</p>
 </div>
 </div>
 </div>
