@@ -7793,18 +7793,15 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration -->
-<style>
+<!-- End of mermaid configuration --><style>
   .jp-OutputArea-output.jp-RenderedHTMLCommon table {
     margin-left: auto;
     margin-right: auto;
   }
-
   .jp-OutputArea-output .vega-embed.has-actions {
     justify-content: center;
     padding-right: 0;
   }
-
   .jp-OutputArea-output .vega-embed.has-actions details {
     position: absolute !important;
     right: 0;
@@ -8572,7 +8569,11 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Usamos la tabla de inflacion mensual de Argentina y dibujamos una linea</span>
 <span class="n">alt</span><span class="o">.</span><span class="n">Chart</span><span class="p">(</span><span class="n">inflacion_argentina</span><span class="p">)</span><span class="o">.</span><span class="n">mark_line</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#b23a48"</span><span class="p">,</span> <span class="n">strokeWidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
     <span class="n">x</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="s2">"fecha:T"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Fecha"</span><span class="p">),</span>  <span class="c1"># Eje horizontal: mes</span>
-    <span class="n">y</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span><span class="s2">"inflacion:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span>  <span class="c1"># Los valores del eje vertical son porcentajes</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span>
+        <span class="s2">"inflacion:Q"</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="p">[</span><span class="s2">"Inflación interanual"</span><span class="p">,</span> <span class="s2">"de alimentos (%)"</span><span class="p">],</span>
+        <span class="n">axis</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Axis</span><span class="p">(</span><span class="n">titleAngle</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+    <span class="p">),</span>  <span class="c1"># Etiqueta horizontal a la izquierda</span>
     <span class="n">tooltip</span><span class="o">=</span><span class="p">[</span>  <span class="c1"># Datos que aparecen al pasar el cursor</span>
         <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"fecha:T"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Mes"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"%m/%Y"</span><span class="p">),</span>
         <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"inflacion:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Inflación"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">".1f"</span><span class="p">),</span>
@@ -8580,11 +8581,7 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <span class="p">)</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span>
     <span class="n">width</span><span class="o">=</span><span class="mi">760</span><span class="p">,</span>
     <span class="n">height</span><span class="o">=</span><span class="mi">340</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">TitleParams</span><span class="p">(</span>
-        <span class="n">text</span><span class="o">=</span><span class="s2">"Argentina · 2017-2025"</span><span class="p">,</span>
-        <span class="n">subtitle</span><span class="o">=</span><span class="p">[</span><span class="s2">"Inflación interanual"</span><span class="p">,</span> <span class="s2">"de alimentos (%)"</span><span class="p">],</span>
-        <span class="n">anchor</span><span class="o">=</span><span class="s2">"start"</span><span class="p">,</span>
-    <span class="p">),</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Argentina: inflación alimentaria interanual, 2017-2025"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -8598,23 +8595,23 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-808bf0f124c24afcae52698ec0171de5.vega-embed {
+  #altair-viz-780f622ee8684ee996065bb692931827.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-808bf0f124c24afcae52698ec0171de5.vega-embed details,
-  #altair-viz-808bf0f124c24afcae52698ec0171de5.vega-embed details summary {
+  #altair-viz-780f622ee8684ee996065bb692931827.vega-embed details,
+  #altair-viz-780f622ee8684ee996065bb692931827.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-808bf0f124c24afcae52698ec0171de5"></div>
+<div id="altair-viz-780f622ee8684ee996065bb692931827"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-808bf0f124c24afcae52698ec0171de5") {
-      outputDiv = document.getElementById("altair-viz-808bf0f124c24afcae52698ec0171de5");
+    if (outputDiv.id !== "altair-viz-780f622ee8684ee996065bb692931827") {
+      outputDiv = document.getElementById("altair-viz-780f622ee8684ee996065bb692931827");
     }
 
     const paths = {
@@ -8662,7 +8659,7 @@ unable to afford a healthy diet → Percentage of the population unable to affor
         .catch(showError)
         .then(() => displayChart(vegaEmbed));
     }
-  })({"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-8839af0ac84a67e5707d9af2f0e072e6"}, "mark": {"type": "line", "color": "#b23a48", "strokeWidth": 2}, "encoding": {"tooltip": [{"field": "fecha", "format": "%m/%Y", "title": "Mes", "type": "temporal"}, {"field": "inflacion", "format": ".1f", "title": "Inflaci\u00f3n", "type": "quantitative"}], "x": {"field": "fecha", "title": "Fecha", "type": "temporal"}, "y": {"field": "inflacion", "title": null, "type": "quantitative"}}, "height": 340, "title": {"text": "Argentina \u00b7 2017-2025", "anchor": "start", "subtitle": ["Inflaci\u00f3n interanual", "de alimentos (%)"]}, "width": 760, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-8839af0ac84a67e5707d9af2f0e072e6": [{"fecha": "2017-01-01T00:00:00", "inflacion": 12.94278}, {"fecha": "2017-02-01T00:00:00", "inflacion": 13.825357}, {"fecha": "2017-03-01T00:00:00", "inflacion": 15.777267}, {"fecha": "2017-04-01T00:00:00", "inflacion": 17.131176}, {"fecha": "2017-05-01T00:00:00", "inflacion": 17.467367}, {"fecha": "2017-06-01T00:00:00", "inflacion": 17.345083}, {"fecha": "2017-07-01T00:00:00", "inflacion": 17.516867}, {"fecha": "2017-08-01T00:00:00", "inflacion": 18.799047}, {"fecha": "2017-09-01T00:00:00", "inflacion": 19.771391}, {"fecha": "2017-10-01T00:00:00", "inflacion": 20.421171}, {"fecha": "2017-11-01T00:00:00", "inflacion": 20.699696}, {"fecha": "2017-12-01T00:00:00", "inflacion": 20.360001}, {"fecha": "2018-01-01T00:00:00", "inflacion": 21.295448}, {"fecha": "2018-02-01T00:00:00", "inflacion": 21.709957}, {"fecha": "2018-03-01T00:00:00", "inflacion": 21.180822}, {"fecha": "2018-04-01T00:00:00", "inflacion": 19.93918}, {"fecha": "2018-05-01T00:00:00", "inflacion": 22.265041}, {"fecha": "2018-06-01T00:00:00", "inflacion": 27.452068}, {"fecha": "2018-07-01T00:00:00", "inflacion": 31.044401}, {"fecha": "2018-08-01T00:00:00", "inflacion": 33.518764}, {"fecha": "2018-09-01T00:00:00", "inflacion": 40.364574}, {"fecha": "2018-10-01T00:00:00", "inflacion": 46.406536}, {"fecha": "2018-11-01T00:00:00", "inflacion": 49.618881}, {"fecha": "2018-12-01T00:00:00", "inflacion": 51.159771}, {"fecha": "2019-01-01T00:00:00", "inflacion": 53.029823}, {"fecha": "2019-02-01T00:00:00", "inflacion": 58.320469}, {"fecha": "2019-03-01T00:00:00", "inflacion": 63.952393}, {"fecha": "2019-04-01T00:00:00", "inflacion": 66.209076}, {"fecha": "2019-05-01T00:00:00", "inflacion": 64.870094}, {"fecha": "2019-06-01T00:00:00", "inflacion": 60.752174}, {"fecha": "2019-07-01T00:00:00", "inflacion": 58.074612}, {"fecha": "2019-08-01T00:00:00", "inflacion": 58.838192}, {"fecha": "2019-09-01T00:00:00", "inflacion": 56.909218}, {"fecha": "2019-10-01T00:00:00", "inflacion": 51.826149}, {"fecha": "2019-11-01T00:00:00", "inflacion": 54.632626}, {"fecha": "2019-12-01T00:00:00", "inflacion": 56.811821}, {"fecha": "2020-01-01T00:00:00", "inflacion": 58.826275}, {"fecha": "2020-02-01T00:00:00", "inflacion": 54.248627}, {"fecha": "2020-03-01T00:00:00", "inflacion": 51.298832}, {"fecha": "2020-04-01T00:00:00", "inflacion": 52.213326}, {"fecha": "2020-05-01T00:00:00", "inflacion": 49.605167}, {"fecha": "2020-06-01T00:00:00", "inflacion": 47.403587}, {"fecha": "2020-07-01T00:00:00", "inflacion": 46.000744}, {"fecha": "2020-08-01T00:00:00", "inflacion": 44.536179}, {"fecha": "2020-09-01T00:00:00", "inflacion": 40.757957}, {"fecha": "2020-10-01T00:00:00", "inflacion": 43.946232}, {"fecha": "2020-11-01T00:00:00", "inflacion": 40.397255}, {"fecha": "2020-12-01T00:00:00", "inflacion": 42.057961}, {"fecha": "2021-01-01T00:00:00", "inflacion": 42.252556}, {"fecha": "2021-02-01T00:00:00", "inflacion": 43.850624}, {"fecha": "2021-03-01T00:00:00", "inflacion": 44.761871}, {"fecha": "2021-04-01T00:00:00", "inflacion": 46.372314}, {"fecha": "2021-05-01T00:00:00", "inflacion": 49.896591}, {"fecha": "2021-06-01T00:00:00", "inflacion": 53.158459}, {"fecha": "2021-07-01T00:00:00", "inflacion": 56.364742}, {"fecha": "2021-08-01T00:00:00", "inflacion": 53.373764}, {"fecha": "2021-09-01T00:00:00", "inflacion": 53.362297}, {"fecha": "2021-10-01T00:00:00", "inflacion": 51.373985}, {"fecha": "2021-11-01T00:00:00", "inflacion": 50.487171}, {"fecha": "2021-12-01T00:00:00", "inflacion": 50.345547}, {"fecha": "2022-01-01T00:00:00", "inflacion": 50.505817}, {"fecha": "2022-02-01T00:00:00", "inflacion": 55.794403}, {"fecha": "2022-03-01T00:00:00", "inflacion": 59.745735}, {"fecha": "2022-04-01T00:00:00", "inflacion": 62.111332}, {"fecha": "2022-05-01T00:00:00", "inflacion": 64.168236}, {"fecha": "2022-06-01T00:00:00", "inflacion": 66.357231}, {"fecha": "2022-07-01T00:00:00", "inflacion": 70.55806}, {"fecha": "2022-08-01T00:00:00", "inflacion": 79.985947}, {"fecha": "2022-09-01T00:00:00", "inflacion": 86.616676}, {"fecha": "2022-10-01T00:00:00", "inflacion": 91.586716}, {"fecha": "2022-11-01T00:00:00", "inflacion": 94.192635}, {"fecha": "2022-12-01T00:00:00", "inflacion": 94.95562}, {"fecha": "2023-01-01T00:00:00", "inflacion": 98.362305}, {"fecha": "2023-02-01T00:00:00", "inflacion": 102.629395}, {"fecha": "2023-03-01T00:00:00", "inflacion": 106.600693}, {"fecha": "2023-04-01T00:00:00", "inflacion": 114.9655}, {"fecha": "2023-05-01T00:00:00", "inflacion": 117.834366}, {"fecha": "2023-06-01T00:00:00", "inflacion": 116.85939}, {"fecha": "2023-07-01T00:00:00", "inflacion": 116.335884}, {"fecha": "2023-08-01T00:00:00", "inflacion": 133.493073}, {"fecha": "2023-09-01T00:00:00", "inflacion": 150.132339}, {"fecha": "2023-10-01T00:00:00", "inflacion": 153.755386}, {"fecha": "2023-11-01T00:00:00", "inflacion": 183.556595}, {"fecha": "2023-12-01T00:00:00", "inflacion": 251.341644}, {"fecha": "2024-01-01T00:00:00", "inflacion": 296.184906}, {"fecha": "2024-02-01T00:00:00", "inflacion": 303.823456}, {"fecha": "2024-03-01T00:00:00", "inflacion": 308.269775}, {"fecha": "2024-04-01T00:00:00", "inflacion": 292.958527}, {"fecha": "2024-05-01T00:00:00", "inflacion": 289.399628}, {"fecha": "2024-06-01T00:00:00", "inflacion": 285.122955}, {"fecha": "2024-07-01T00:00:00", "inflacion": 275.817963}, {"fecha": "2024-08-01T00:00:00", "inflacion": 236.919601}, {"fecha": "2024-09-01T00:00:00", "inflacion": 201.430374}, {"fecha": "2024-10-01T00:00:00", "inflacion": 183.225677}, {"fecha": "2024-11-01T00:00:00", "inflacion": 147.081589}, {"fecha": "2024-12-01T00:00:00", "inflacion": 94.739609}, {"fecha": "2025-01-01T00:00:00", "inflacion": 64.739433}, {"fecha": "2025-02-01T00:00:00", "inflacion": 51.999779}, {"fecha": "2025-03-01T00:00:00", "inflacion": 45.611877}, {"fecha": "2025-04-01T00:00:00", "inflacion": 41.397209}, {"fecha": "2025-05-01T00:00:00", "inflacion": 35.541321}, {"fecha": "2025-06-01T00:00:00", "inflacion": 32.328724}, {"fecha": "2025-07-01T00:00:00", "inflacion": 30.649115}, {"fecha": "2025-08-01T00:00:00", "inflacion": 27.814709}, {"fecha": "2025-09-01T00:00:00", "inflacion": 27.263037}, {"fecha": "2025-10-01T00:00:00", "inflacion": 28.628531}, {"fecha": "2025-11-01T00:00:00", "inflacion": 31.06011}, {"fecha": "2025-12-01T00:00:00", "inflacion": 32.242428}]}}, {"mode": "vega-lite"});
+  })({"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-8839af0ac84a67e5707d9af2f0e072e6"}, "mark": {"type": "line", "color": "#b23a48", "strokeWidth": 2}, "encoding": {"tooltip": [{"field": "fecha", "format": "%m/%Y", "title": "Mes", "type": "temporal"}, {"field": "inflacion", "format": ".1f", "title": "Inflaci\u00f3n", "type": "quantitative"}], "x": {"field": "fecha", "title": "Fecha", "type": "temporal"}, "y": {"axis": {"titleAngle": 0}, "field": "inflacion", "title": ["Inflaci\u00f3n interanual", "de alimentos (%)"], "type": "quantitative"}}, "height": 340, "title": "Argentina: inflaci\u00f3n alimentaria interanual, 2017-2025", "width": 760, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-8839af0ac84a67e5707d9af2f0e072e6": [{"fecha": "2017-01-01T00:00:00", "inflacion": 12.94278}, {"fecha": "2017-02-01T00:00:00", "inflacion": 13.825357}, {"fecha": "2017-03-01T00:00:00", "inflacion": 15.777267}, {"fecha": "2017-04-01T00:00:00", "inflacion": 17.131176}, {"fecha": "2017-05-01T00:00:00", "inflacion": 17.467367}, {"fecha": "2017-06-01T00:00:00", "inflacion": 17.345083}, {"fecha": "2017-07-01T00:00:00", "inflacion": 17.516867}, {"fecha": "2017-08-01T00:00:00", "inflacion": 18.799047}, {"fecha": "2017-09-01T00:00:00", "inflacion": 19.771391}, {"fecha": "2017-10-01T00:00:00", "inflacion": 20.421171}, {"fecha": "2017-11-01T00:00:00", "inflacion": 20.699696}, {"fecha": "2017-12-01T00:00:00", "inflacion": 20.360001}, {"fecha": "2018-01-01T00:00:00", "inflacion": 21.295448}, {"fecha": "2018-02-01T00:00:00", "inflacion": 21.709957}, {"fecha": "2018-03-01T00:00:00", "inflacion": 21.180822}, {"fecha": "2018-04-01T00:00:00", "inflacion": 19.93918}, {"fecha": "2018-05-01T00:00:00", "inflacion": 22.265041}, {"fecha": "2018-06-01T00:00:00", "inflacion": 27.452068}, {"fecha": "2018-07-01T00:00:00", "inflacion": 31.044401}, {"fecha": "2018-08-01T00:00:00", "inflacion": 33.518764}, {"fecha": "2018-09-01T00:00:00", "inflacion": 40.364574}, {"fecha": "2018-10-01T00:00:00", "inflacion": 46.406536}, {"fecha": "2018-11-01T00:00:00", "inflacion": 49.618881}, {"fecha": "2018-12-01T00:00:00", "inflacion": 51.159771}, {"fecha": "2019-01-01T00:00:00", "inflacion": 53.029823}, {"fecha": "2019-02-01T00:00:00", "inflacion": 58.320469}, {"fecha": "2019-03-01T00:00:00", "inflacion": 63.952393}, {"fecha": "2019-04-01T00:00:00", "inflacion": 66.209076}, {"fecha": "2019-05-01T00:00:00", "inflacion": 64.870094}, {"fecha": "2019-06-01T00:00:00", "inflacion": 60.752174}, {"fecha": "2019-07-01T00:00:00", "inflacion": 58.074612}, {"fecha": "2019-08-01T00:00:00", "inflacion": 58.838192}, {"fecha": "2019-09-01T00:00:00", "inflacion": 56.909218}, {"fecha": "2019-10-01T00:00:00", "inflacion": 51.826149}, {"fecha": "2019-11-01T00:00:00", "inflacion": 54.632626}, {"fecha": "2019-12-01T00:00:00", "inflacion": 56.811821}, {"fecha": "2020-01-01T00:00:00", "inflacion": 58.826275}, {"fecha": "2020-02-01T00:00:00", "inflacion": 54.248627}, {"fecha": "2020-03-01T00:00:00", "inflacion": 51.298832}, {"fecha": "2020-04-01T00:00:00", "inflacion": 52.213326}, {"fecha": "2020-05-01T00:00:00", "inflacion": 49.605167}, {"fecha": "2020-06-01T00:00:00", "inflacion": 47.403587}, {"fecha": "2020-07-01T00:00:00", "inflacion": 46.000744}, {"fecha": "2020-08-01T00:00:00", "inflacion": 44.536179}, {"fecha": "2020-09-01T00:00:00", "inflacion": 40.757957}, {"fecha": "2020-10-01T00:00:00", "inflacion": 43.946232}, {"fecha": "2020-11-01T00:00:00", "inflacion": 40.397255}, {"fecha": "2020-12-01T00:00:00", "inflacion": 42.057961}, {"fecha": "2021-01-01T00:00:00", "inflacion": 42.252556}, {"fecha": "2021-02-01T00:00:00", "inflacion": 43.850624}, {"fecha": "2021-03-01T00:00:00", "inflacion": 44.761871}, {"fecha": "2021-04-01T00:00:00", "inflacion": 46.372314}, {"fecha": "2021-05-01T00:00:00", "inflacion": 49.896591}, {"fecha": "2021-06-01T00:00:00", "inflacion": 53.158459}, {"fecha": "2021-07-01T00:00:00", "inflacion": 56.364742}, {"fecha": "2021-08-01T00:00:00", "inflacion": 53.373764}, {"fecha": "2021-09-01T00:00:00", "inflacion": 53.362297}, {"fecha": "2021-10-01T00:00:00", "inflacion": 51.373985}, {"fecha": "2021-11-01T00:00:00", "inflacion": 50.487171}, {"fecha": "2021-12-01T00:00:00", "inflacion": 50.345547}, {"fecha": "2022-01-01T00:00:00", "inflacion": 50.505817}, {"fecha": "2022-02-01T00:00:00", "inflacion": 55.794403}, {"fecha": "2022-03-01T00:00:00", "inflacion": 59.745735}, {"fecha": "2022-04-01T00:00:00", "inflacion": 62.111332}, {"fecha": "2022-05-01T00:00:00", "inflacion": 64.168236}, {"fecha": "2022-06-01T00:00:00", "inflacion": 66.357231}, {"fecha": "2022-07-01T00:00:00", "inflacion": 70.55806}, {"fecha": "2022-08-01T00:00:00", "inflacion": 79.985947}, {"fecha": "2022-09-01T00:00:00", "inflacion": 86.616676}, {"fecha": "2022-10-01T00:00:00", "inflacion": 91.586716}, {"fecha": "2022-11-01T00:00:00", "inflacion": 94.192635}, {"fecha": "2022-12-01T00:00:00", "inflacion": 94.95562}, {"fecha": "2023-01-01T00:00:00", "inflacion": 98.362305}, {"fecha": "2023-02-01T00:00:00", "inflacion": 102.629395}, {"fecha": "2023-03-01T00:00:00", "inflacion": 106.600693}, {"fecha": "2023-04-01T00:00:00", "inflacion": 114.9655}, {"fecha": "2023-05-01T00:00:00", "inflacion": 117.834366}, {"fecha": "2023-06-01T00:00:00", "inflacion": 116.85939}, {"fecha": "2023-07-01T00:00:00", "inflacion": 116.335884}, {"fecha": "2023-08-01T00:00:00", "inflacion": 133.493073}, {"fecha": "2023-09-01T00:00:00", "inflacion": 150.132339}, {"fecha": "2023-10-01T00:00:00", "inflacion": 153.755386}, {"fecha": "2023-11-01T00:00:00", "inflacion": 183.556595}, {"fecha": "2023-12-01T00:00:00", "inflacion": 251.341644}, {"fecha": "2024-01-01T00:00:00", "inflacion": 296.184906}, {"fecha": "2024-02-01T00:00:00", "inflacion": 303.823456}, {"fecha": "2024-03-01T00:00:00", "inflacion": 308.269775}, {"fecha": "2024-04-01T00:00:00", "inflacion": 292.958527}, {"fecha": "2024-05-01T00:00:00", "inflacion": 289.399628}, {"fecha": "2024-06-01T00:00:00", "inflacion": 285.122955}, {"fecha": "2024-07-01T00:00:00", "inflacion": 275.817963}, {"fecha": "2024-08-01T00:00:00", "inflacion": 236.919601}, {"fecha": "2024-09-01T00:00:00", "inflacion": 201.430374}, {"fecha": "2024-10-01T00:00:00", "inflacion": 183.225677}, {"fecha": "2024-11-01T00:00:00", "inflacion": 147.081589}, {"fecha": "2024-12-01T00:00:00", "inflacion": 94.739609}, {"fecha": "2025-01-01T00:00:00", "inflacion": 64.739433}, {"fecha": "2025-02-01T00:00:00", "inflacion": 51.999779}, {"fecha": "2025-03-01T00:00:00", "inflacion": 45.611877}, {"fecha": "2025-04-01T00:00:00", "inflacion": 41.397209}, {"fecha": "2025-05-01T00:00:00", "inflacion": 35.541321}, {"fecha": "2025-06-01T00:00:00", "inflacion": 32.328724}, {"fecha": "2025-07-01T00:00:00", "inflacion": 30.649115}, {"fecha": "2025-08-01T00:00:00", "inflacion": 27.814709}, {"fecha": "2025-09-01T00:00:00", "inflacion": 27.263037}, {"fecha": "2025-10-01T00:00:00", "inflacion": 28.628531}, {"fecha": "2025-11-01T00:00:00", "inflacion": 31.06011}, {"fecha": "2025-12-01T00:00:00", "inflacion": 32.242428}]}}, {"mode": "vega-lite"});
 </script>
 </div>
 </div>
@@ -8700,7 +8697,11 @@ unable to afford a healthy diet → Percentage of the population unable to affor
     <span class="n">point</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2a6f97"</span><span class="p">,</span> <span class="n">strokeWidth</span><span class="o">=</span><span class="mi">2</span>  <span class="c1"># Linea con un punto por año</span>
 <span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
     <span class="n">x</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">X</span><span class="p">(</span><span class="s2">"anio:O"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Año"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Axis</span><span class="p">(</span><span class="n">labelAngle</span><span class="o">=</span><span class="mi">0</span><span class="p">)),</span>  <span class="c1"># Años horizontales</span>
-    <span class="n">y</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span><span class="s2">"costo_pesos_dia:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">),</span>  <span class="c1"># Los valores del eje vertical son pesos</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Y</span><span class="p">(</span>
+        <span class="s2">"costo_pesos_dia:Q"</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="p">[</span><span class="s2">"Costo diario de la dieta"</span><span class="p">,</span> <span class="s2">"(pesos por persona por día)"</span><span class="p">],</span>
+        <span class="n">axis</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">Axis</span><span class="p">(</span><span class="n">titleAngle</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+    <span class="p">),</span>  <span class="c1"># Etiqueta horizontal a la izquierda</span>
     <span class="n">tooltip</span><span class="o">=</span><span class="p">[</span>  <span class="c1"># Año y costo al pasar el cursor</span>
         <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"anio:O"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Año"</span><span class="p">),</span>
         <span class="n">alt</span><span class="o">.</span><span class="n">Tooltip</span><span class="p">(</span><span class="s2">"costo_pesos_dia:Q"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Costo diario"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">",.2f"</span><span class="p">),</span>
@@ -8708,11 +8709,7 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <span class="p">)</span><span class="o">.</span><span class="n">properties</span><span class="p">(</span>
     <span class="n">width</span><span class="o">=</span><span class="mi">760</span><span class="p">,</span>
     <span class="n">height</span><span class="o">=</span><span class="mi">340</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="n">alt</span><span class="o">.</span><span class="n">TitleParams</span><span class="p">(</span>
-        <span class="n">text</span><span class="o">=</span><span class="s2">"Argentina · 2018-2025"</span><span class="p">,</span>
-        <span class="n">subtitle</span><span class="o">=</span><span class="p">[</span><span class="s2">"Costo diario de una dieta saludable"</span><span class="p">,</span> <span class="s2">"pesos por persona por día"</span><span class="p">],</span>
-        <span class="n">anchor</span><span class="o">=</span><span class="s2">"start"</span><span class="p">,</span>
-    <span class="p">),</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Argentina: costo diario de una dieta saludable, 2018-2025"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -8726,23 +8723,23 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <style>
-  #altair-viz-46fbca633e724ab5be0eb90763d34188.vega-embed {
+  #altair-viz-b61ee81b7a944af4ae12224d8915f4dd.vega-embed {
     width: 100%;
     display: flex;
   }
 
-  #altair-viz-46fbca633e724ab5be0eb90763d34188.vega-embed details,
-  #altair-viz-46fbca633e724ab5be0eb90763d34188.vega-embed details summary {
+  #altair-viz-b61ee81b7a944af4ae12224d8915f4dd.vega-embed details,
+  #altair-viz-b61ee81b7a944af4ae12224d8915f4dd.vega-embed details summary {
     position: relative;
   }
 </style>
-<div id="altair-viz-46fbca633e724ab5be0eb90763d34188"></div>
+<div id="altair-viz-b61ee81b7a944af4ae12224d8915f4dd"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-46fbca633e724ab5be0eb90763d34188") {
-      outputDiv = document.getElementById("altair-viz-46fbca633e724ab5be0eb90763d34188");
+    if (outputDiv.id !== "altair-viz-b61ee81b7a944af4ae12224d8915f4dd") {
+      outputDiv = document.getElementById("altair-viz-b61ee81b7a944af4ae12224d8915f4dd");
     }
 
     const paths = {
@@ -8790,7 +8787,7 @@ unable to afford a healthy diet → Percentage of the population unable to affor
         .catch(showError)
         .then(() => displayChart(vegaEmbed));
     }
-  })({"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-61dbdc742c9e00851f5a2ae2ef281569"}, "mark": {"type": "line", "color": "#2a6f97", "point": true, "strokeWidth": 2}, "encoding": {"tooltip": [{"field": "anio", "title": "A\u00f1o", "type": "ordinal"}, {"field": "costo_pesos_dia", "format": ",.2f", "title": "Costo diario", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "anio", "title": "A\u00f1o", "type": "ordinal"}, "y": {"field": "costo_pesos_dia", "title": null, "type": "quantitative"}}, "height": 340, "title": {"text": "Argentina \u00b7 2018-2025", "anchor": "start", "subtitle": ["Costo diario de una dieta saludable", "pesos por persona por d\u00eda"]}, "width": 760, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-61dbdc742c9e00851f5a2ae2ef281569": [{"anio": 2018, "costo_pesos_dia": 47.52}, {"anio": 2019, "costo_pesos_dia": 75.38}, {"anio": 2020, "costo_pesos_dia": 111.18}, {"anio": 2021, "costo_pesos_dia": 166.3}, {"anio": 2022, "costo_pesos_dia": 286.7}, {"anio": 2023, "costo_pesos_dia": 670.84}, {"anio": 2024, "costo_pesos_dia": 2247.72}, {"anio": 2025, "costo_pesos_dia": 3079.92}]}}, {"mode": "vega-lite"});
+  })({"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-61dbdc742c9e00851f5a2ae2ef281569"}, "mark": {"type": "line", "color": "#2a6f97", "point": true, "strokeWidth": 2}, "encoding": {"tooltip": [{"field": "anio", "title": "A\u00f1o", "type": "ordinal"}, {"field": "costo_pesos_dia", "format": ",.2f", "title": "Costo diario", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "anio", "title": "A\u00f1o", "type": "ordinal"}, "y": {"axis": {"titleAngle": 0}, "field": "costo_pesos_dia", "title": ["Costo diario de la dieta", "(pesos por persona por d\u00eda)"], "type": "quantitative"}}, "height": 340, "title": "Argentina: costo diario de una dieta saludable, 2018-2025", "width": 760, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-61dbdc742c9e00851f5a2ae2ef281569": [{"anio": 2018, "costo_pesos_dia": 47.52}, {"anio": 2019, "costo_pesos_dia": 75.38}, {"anio": 2020, "costo_pesos_dia": 111.18}, {"anio": 2021, "costo_pesos_dia": 166.3}, {"anio": 2022, "costo_pesos_dia": 286.7}, {"anio": 2023, "costo_pesos_dia": 670.84}, {"anio": 2024, "costo_pesos_dia": 2247.72}, {"anio": 2025, "costo_pesos_dia": 3079.92}]}}, {"mode": "vega-lite"});
 </script>
 </div>
 </div>
