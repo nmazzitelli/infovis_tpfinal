@@ -1,68 +1,9 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const projectDirectory = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "..",
-);
-const outputDirectory = path.join(projectDirectory, "data", "raw");
-const apiUrl = "https://data360api.worldbank.org/data360/data";
-
-const countries = ["ARG", "BOL", "BRA", "CHL", "COL", "MEX", "PRY", "PER", "URY"];
-const indicators = [
-  { database: "FAO_CP", id: "FAO_CP_23014", file: "inflacion_alimentos.json" },
-  { database: "FAO_CAHD", id: "FAO_CAHD_7004", file: "costo_dieta_saludable.json" },
-  { database: "FAO_CAHD", id: "FAO_CAHD_7005", file: "porcentaje_sin_acceso.json" },
-  { database: "FAO_CAHD", id: "FAO_CAHD_7006", file: "personas_sin_acceso.json" },
-];
-
-await fs.mkdir(outputDirectory, { recursive: true });
-
-for (const indicator of indicators) {
-  const observations = [];
-  const requests = [];
-
-  for (const country of countries) {
-    const url = new URL(apiUrl);
-    url.search = new URLSearchParams({
-      DATABASE_ID: indicator.database,
-      INDICATOR: indicator.id,
-      REF_AREA: country,
-      skip: "0",
-    });
-
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`${response.status} al consultar ${url}`);
-    }
-
-    const result = await response.json();
-    observations.push(...result.value);
-    requests.push({ country, url: url.toString(), count: result.count });
-  }
-
-  observations.sort(
-    (a, b) =>
-      a.REF_AREA.localeCompare(b.REF_AREA) ||
-      a.TIME_PERIOD.localeCompare(b.TIME_PERIOD) ||
-      a.UNIT_MEASURE.localeCompare(b.UNIT_MEASURE),
-  );
-
-  const output = {
-    source: "World Bank Data360",
-    downloaded_at: new Date().toISOString(),
-    database_id: indicator.database,
-    indicator: indicator.id,
-    requests,
-    count: observations.length,
-    value: observations,
-  };
-
-  await fs.writeFile(
-    path.join(outputDirectory, indicator.file),
-    `${JSON.stringify(output, null, 2)}\n`,
-  );
-
-  console.log(`${indicator.file}: ${observations.length} observaciones`);
-}
+// Descarga explícita a data/updates/<fecha>; nunca reemplaza los originales.
+import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const local = fileURLToPath(new URL('../.venv/bin/python', import.meta.url));
+const python = process.env.PYTHON || (existsSync(local) ? local : 'python3');
+const r = spawnSync(python, [fileURLToPath(new URL('./actualizar_datos.py', import.meta.url)), '--descargar'], {stdio:'inherit'});
+if (r.error) console.error(r.error.message);
+process.exit(r.status ?? 1);

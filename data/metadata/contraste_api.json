@@ -1,0 +1,651 @@
+{
+  "checked_at": "2026-11-28T21:04:18.356582+00:00",
+  "source": "https://data360api.worldbank.org/data360",
+  "consultas": [
+    {
+      "serie": "inflacion_alimentos",
+      "country": "ARG",
+      "count": 303,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=ARG&top=100&skip=0",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=ARG&top=100&skip=100",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=ARG&top=100&skip=200",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=ARG&top=100&skip=300",
+          "recibidas": 3,
+          "count": 303
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "inflacion_alimentos",
+      "country": "BOL",
+      "count": 303,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=BOL&top=100&skip=0",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=BOL&top=100&skip=100",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=BOL&top=100&skip=200",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=BOL&top=100&skip=300",
+          "recibidas": 3,
+          "count": 303
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "inflacion_alimentos",
+      "country": "BRA",
+      "count": 303,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=BRA&top=100&skip=0",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=BRA&top=100&skip=100",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=BRA&top=100&skip=200",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=BRA&top=100&skip=300",
+          "recibidas": 3,
+          "count": 303
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "inflacion_alimentos",
+      "country": "CHL",
+      "count": 303,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=CHL&top=100&skip=0",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=CHL&top=100&skip=100",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=CHL&top=100&skip=200",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=CHL&top=100&skip=300",
+          "recibidas": 3,
+          "count": 303
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "inflacion_alimentos",
+      "country": "COL",
+      "count": 303,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=COL&top=100&skip=0",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=COL&top=100&skip=100",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=COL&top=100&skip=200",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=COL&top=100&skip=300",
+          "recibidas": 3,
+          "count": 303
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "inflacion_alimentos",
+      "country": "MEX",
+      "count": 303,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=MEX&top=100&skip=0",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=MEX&top=100&skip=100",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=MEX&top=100&skip=200",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=MEX&top=100&skip=300",
+          "recibidas": 3,
+          "count": 303
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "inflacion_alimentos",
+      "country": "PRY",
+      "count": 303,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=PRY&top=100&skip=0",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=PRY&top=100&skip=100",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=PRY&top=100&skip=200",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=PRY&top=100&skip=300",
+          "recibidas": 3,
+          "count": 303
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "inflacion_alimentos",
+      "country": "PER",
+      "count": 303,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=PER&top=100&skip=0",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=PER&top=100&skip=100",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=PER&top=100&skip=200",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=PER&top=100&skip=300",
+          "recibidas": 3,
+          "count": 303
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "inflacion_alimentos",
+      "country": "URY",
+      "count": 303,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=URY&top=100&skip=0",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=URY&top=100&skip=100",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=URY&top=100&skip=200",
+          "recibidas": 100,
+          "count": 303
+        },
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CP&INDICATOR=FAO_CP_23014&REF_AREA=URY&top=100&skip=300",
+          "recibidas": 3,
+          "count": 303
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "costo_dieta_saludable",
+      "country": "ARG",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7004&REF_AREA=ARG&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "costo_dieta_saludable",
+      "country": "BOL",
+      "count": 18,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7004&REF_AREA=BOL&top=100&skip=0",
+          "recibidas": 18,
+          "count": 18
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "costo_dieta_saludable",
+      "country": "BRA",
+      "count": 18,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7004&REF_AREA=BRA&top=100&skip=0",
+          "recibidas": 18,
+          "count": 18
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "costo_dieta_saludable",
+      "country": "CHL",
+      "count": 18,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7004&REF_AREA=CHL&top=100&skip=0",
+          "recibidas": 18,
+          "count": 18
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "costo_dieta_saludable",
+      "country": "COL",
+      "count": 18,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7004&REF_AREA=COL&top=100&skip=0",
+          "recibidas": 18,
+          "count": 18
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "costo_dieta_saludable",
+      "country": "MEX",
+      "count": 18,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7004&REF_AREA=MEX&top=100&skip=0",
+          "recibidas": 18,
+          "count": 18
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "costo_dieta_saludable",
+      "country": "PRY",
+      "count": 18,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7004&REF_AREA=PRY&top=100&skip=0",
+          "recibidas": 18,
+          "count": 18
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "costo_dieta_saludable",
+      "country": "PER",
+      "count": 18,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7004&REF_AREA=PER&top=100&skip=0",
+          "recibidas": 18,
+          "count": 18
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "costo_dieta_saludable",
+      "country": "URY",
+      "count": 18,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7004&REF_AREA=URY&top=100&skip=0",
+          "recibidas": 18,
+          "count": 18
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "porcentaje_sin_acceso",
+      "country": "ARG",
+      "count": 0,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7005&REF_AREA=ARG&top=100&skip=0",
+          "recibidas": 0,
+          "count": 0
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "porcentaje_sin_acceso",
+      "country": "BOL",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7005&REF_AREA=BOL&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "porcentaje_sin_acceso",
+      "country": "BRA",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7005&REF_AREA=BRA&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "porcentaje_sin_acceso",
+      "country": "CHL",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7005&REF_AREA=CHL&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "porcentaje_sin_acceso",
+      "country": "COL",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7005&REF_AREA=COL&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "porcentaje_sin_acceso",
+      "country": "MEX",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7005&REF_AREA=MEX&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "porcentaje_sin_acceso",
+      "country": "PRY",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7005&REF_AREA=PRY&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "porcentaje_sin_acceso",
+      "country": "PER",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7005&REF_AREA=PER&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "porcentaje_sin_acceso",
+      "country": "URY",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7005&REF_AREA=URY&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "personas_sin_acceso",
+      "country": "ARG",
+      "count": 0,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7006&REF_AREA=ARG&top=100&skip=0",
+          "recibidas": 0,
+          "count": 0
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "personas_sin_acceso",
+      "country": "BOL",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7006&REF_AREA=BOL&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "personas_sin_acceso",
+      "country": "BRA",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7006&REF_AREA=BRA&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "personas_sin_acceso",
+      "country": "CHL",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7006&REF_AREA=CHL&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "personas_sin_acceso",
+      "country": "COL",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7006&REF_AREA=COL&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "personas_sin_acceso",
+      "country": "MEX",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7006&REF_AREA=MEX&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "personas_sin_acceso",
+      "country": "PRY",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7006&REF_AREA=PRY&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "personas_sin_acceso",
+      "country": "PER",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7006&REF_AREA=PER&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    },
+    {
+      "serie": "personas_sin_acceso",
+      "country": "URY",
+      "count": 9,
+      "pages": [
+        {
+          "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7006&REF_AREA=URY&top=100&skip=0",
+          "recibidas": 9,
+          "count": 9
+        }
+      ],
+      "coincide_con_original": true
+    }
+  ],
+  "errores": [],
+  "prueba_filtro_anual": {
+    "country": "ARG",
+    "count": 8,
+    "pages": [
+      {
+        "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=FAO_CAHD&INDICATOR=FAO_CAHD_7004&REF_AREA=ARG&top=100&skip=0&timePeriodFrom=2017-01-01&timePeriodTo=2025-12-31",
+        "recibidas": 8,
+        "count": 8
+      }
+    ],
+    "periodos": [
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ]
+  },
+  "bases_identificadas": 171,
+  "catalogo_consulta": {
+    "url": "https://data360api.worldbank.org/data360/searchv2",
+    "payload": {
+      "search": "*",
+      "filter": "type eq 'indicator'",
+      "facets": [
+        "series_description/database_id,count:1000"
+      ],
+      "top": 0
+    }
+  },
+  "indicadores_consulta": {
+    "url": "https://data360api.worldbank.org/data360/searchv2",
+    "payload": {
+      "search": "*",
+      "filter": "type eq 'indicator' and (series_description/database_id eq 'FAO_CP' or series_description/database_id eq 'FAO_CAHD')",
+      "top": 100
+    }
+  }
+}

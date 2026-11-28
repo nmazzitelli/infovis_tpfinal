@@ -1,0 +1,8 @@
+{
+  "vl_convert": "1.8.0",
+  "vega": "6.1.2",
+  "vega_embed": "7.0.2",
+  "vega_lite": "5.20",
+  "procedencia": "vl-convert-python: javascript_bundle",
+  "licencia": "BSD-3-Clause (Vega, Vega-Lite, Vega-Embed; ver LICENSES.txt)"
+}
