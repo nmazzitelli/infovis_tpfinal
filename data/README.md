@@ -11,7 +11,7 @@ Los datos se obtienen de la API de [World Bank Data360](https://data360.worldban
 
 | Archivo original | Indicador | Contenido |
 | --- | --- | --- |
-| `inflacion_alimentos.json` | `FAO_CP_23014` | Inflación mensual de alimentos |
+| `inflacion_alimentos.json` | `FAO_CP_23014` | Inflación interanual de alimentos, observada mensualmente |
 | `costo_dieta_saludable.json` | `FAO_CAHD_7004` | Costo diario de una dieta saludable |
 | `porcentaje_sin_acceso.json` | `FAO_CAHD_7005` | Población que no puede pagar una dieta saludable |
 | `personas_sin_acceso.json` | `FAO_CAHD_7006` | Personas que no pueden pagar una dieta saludable |

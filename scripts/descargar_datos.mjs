@@ -38,6 +38,16 @@ for (const indicator of indicators) {
     }
 
     const result = await response.json();
+    if (
+      !Array.isArray(result.value) ||
+      !Number.isInteger(result.count) ||
+      result.value.length !== result.count
+    ) {
+      throw new Error(
+        `Descarga incompleta de ${indicator.id} para ${country}: ` +
+        `${result.value?.length ?? 0} observaciones recibidas; count=${result.count}`,
+      );
+    }
     observations.push(...result.value);
     requests.push({ country, url: url.toString(), count: result.count });
   }

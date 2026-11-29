@@ -7816,11 +7816,11 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Trabajo-Pr%C3%A1ctico-%E2%80%93-Visualizaci%C3%B3n-de-Datos-utilizando-la-World-Bank-Data360">Trabajo Práctico – Visualización de Datos utilizando la World Bank Data360<a class="anchor-link" href="#Trabajo-Pr%C3%A1ctico-%E2%80%93-Visualizaci%C3%B3n-de-Datos-utilizando-la-World-Bank-Data360">¶</a></h1><h2 id="Inflaci%C3%B3n-alimentaria-y-acceso-a-una-dieta-saludable">Inflación alimentaria y acceso a una dieta saludable<a class="anchor-link" href="#Inflaci%C3%B3n-alimentaria-y-acceso-a-una-dieta-saludable">¶</a></h2><p><strong>Pregunta de trabajo</strong></p>
-<blockquote>
-<p>¿Cómo evolucionaron la inflación de los alimentos y el costo de una dieta saludable en Argentina, y qué relación se observa en Latinoamérica entre el costo de esa dieta y la población que no puede pagarla?</p>
-</blockquote>
+<h1 id="Comer-saludable,-%C2%BFa-qu%C3%A9-costo?">Comer saludable, &#191;a qu&#233; costo?<a class="anchor-link" href="#Comer-saludable,-%C2%BFa-qu%C3%A9-costo?">&#182;</a></h1><p><strong>Nicolás Mazzitelli, Mateo Pirola y Franco Ferrari</strong><br />
+Trabajo final · Visualización de Información · ITBA · 2026</p>
+<p>¿Cómo evolucionaron la inflación alimentaria y el costo de una dieta saludable en Argentina? ¿Qué relación hay entre costo y acceso en la región?</p>
 <p><strong>Fuente:</strong> <a href="https://data360.worldbank.org/en/api">World Bank Data360 API</a></p>
+
 </div>
 </div>
 </div>
@@ -7830,8 +7830,9 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="1.-Exploraci%C3%B3n-de-la-API-Data360">1. Exploración de la API Data360<a class="anchor-link" href="#1.-Exploraci%C3%B3n-de-la-API-Data360">¶</a></h1><p>Primero exploramos la API como pide la consigna: qué bases existen, qué indicadores tienen y cómo se organizan los datos. Después elegimos los que sirven para nuestra pregunta.</p>
+<h1 id="1.-Exploramos-Data360">1. Exploramos Data360<a class="anchor-link" href="#1.-Exploramos-Data360">&#182;</a></h1><p>Primero exploramos la API como pide la consigna: qué bases existen, qué indicadores tienen y cómo se organizan los datos. Después elegimos los que sirven para nuestra pregunta.</p>
 <p>Usamos <code>requests</code> para consultar la API, <code>pandas</code> para ordenar las respuestas y <code>display</code> para mostrar tablas. Más adelante usamos <code>altair</code> para los gráficos. Primero importamos estas herramientas y definimos la dirección de la API:</p>
+
 </div>
 </div>
 </div>
@@ -8335,7 +8336,8 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="2.-Visualizaciones">2. Visualizaciones<a class="anchor-link" href="#2.-Visualizaciones">¶</a></h1><p>Elegimos Argentina y otros ocho países latinoamericanos para una comparación regional manejable. Pedimos datos entre 2017 y 2025; cada indicador puede tener menos años disponibles. Usamos los tres indicadores seleccionados en 1.2 y repetimos <code>GET /data</code> para cada país.</p>
+<h1 id="2.-Inflaci%C3%B3n,-costo-y-acceso">2. Inflaci&#243;n, costo y acceso<a class="anchor-link" href="#2.-Inflaci%C3%B3n,-costo-y-acceso">&#182;</a></h1><p>Analizamos Argentina y otros ocho países latinoamericanos entre 2017 y 2025. Cada indicador puede tener distinta cobertura. Consultamos los tres indicadores seleccionados con <code>GET /data</code> para cada país.</p>
+
 </div>
 </div>
 </div>
@@ -8375,8 +8377,15 @@ unable to afford a healthy diet → Percentage of the population unable to affor
         <span class="n">respuesta</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">API</span> <span class="o">+</span> <span class="s2">"/data"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">parametros</span><span class="p">)</span>
         <span class="n">respuesta</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>  <span class="c1"># Si la API devuelve un error, detenemos la ejecucion</span>
 
-        <span class="c1"># "value" contiene las observaciones, extend las agrega a la lista</span>
-        <span class="n">filas</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">respuesta</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"value"</span><span class="p">])</span>
+        <span class="n">resultado</span> <span class="o">=</span> <span class="n">respuesta</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">resultado</span><span class="p">[</span><span class="s2">"value"</span><span class="p">])</span> <span class="o">!=</span> <span class="n">resultado</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Descarga incompleta de </span><span class="si">{</span><span class="n">indicador</span><span class="si">}</span><span class="s2"> para </span><span class="si">{</span><span class="n">codigo</span><span class="si">}</span><span class="s2">: "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">resultado</span><span class="p">[</span><span class="s1">'value'</span><span class="p">])</span><span class="si">}</span><span class="s2"> observaciones recibidas; count=</span><span class="si">{</span><span class="n">resultado</span><span class="p">[</span><span class="s1">'count'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Agregamos las observaciones solo si la respuesta está completa</span>
+        <span class="n">filas</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">resultado</span><span class="p">[</span><span class="s2">"value"</span><span class="p">])</span>
 
     <span class="c1"># Convertimos todas las observaciones reunidas en una tabla de pandas</span>
     <span class="n">tabla</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">filas</span><span class="p">)</span>
@@ -8441,7 +8450,8 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Preparamos tres tablas para los gráficos. Para Argentina usamos el costo en pesos por persona por día (<code>XDC_PS_D</code>). Para comparar países usamos dólares internacionales PPP por persona por día (<code>PPP_PS_D</code>). Son unidades distintas y por eso van en gráficos separados.</p>
+<p>Preparamos tres tablas para los gráficos. Para Argentina usamos el costo en pesos por persona por día (<code>XDC_PS_D</code>). Para comparar países usamos dólares internacionales por paridad de poder adquisitivo (PPP), por persona por día (<code>PPP_PS_D</code>). Son unidades distintas y por eso van en gráficos separados.</p>
+
 </div>
 </div>
 </div>
@@ -8565,7 +8575,8 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Visualizaci%C3%B3n-1---Inflaci%C3%B3n-alimentaria-en-Argentina">Visualización 1 - Inflación alimentaria en Argentina<a class="anchor-link" href="#Visualizaci%C3%B3n-1---Inflaci%C3%B3n-alimentaria-en-Argentina">¶</a></h2><p>Usamos una línea porque la inflación alimentaria tiene datos mensuales y queremos mostrar cómo cambia a lo largo del tiempo.</p>
+<h2 id="La-inflaci%C3%B3n-se-desacelera">La inflaci&#243;n se desacelera<a class="anchor-link" href="#La-inflaci%C3%B3n-se-desacelera">&#182;</a></h2><p>Argentina · Inflación alimentaria interanual, observada mensualmente.</p>
+
 </div>
 </div>
 </div>
@@ -8681,7 +8692,9 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>La inflación alimentaria alcanzó su pico en 2024 y después se desaceleró. Que la tasa baje significa que los precios aumentan más lentamente, no que vuelvan a bajar.</p>
+<p>Del <strong>308,3% en marzo de 2024</strong> al <strong>32,2% en diciembre de 2025</strong>. La tasa bajó después del pico, aunque repuntó en los últimos meses de 2025.</p>
+<p><strong>Menor inflación no significa precios más bajos.</strong></p>
+
 </div>
 </div>
 </div>
@@ -8691,7 +8704,8 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Visualizaci%C3%B3n-2---Costo-de-una-dieta-saludable-en-Argentina">Visualización 2 - Costo de una dieta saludable en Argentina<a class="anchor-link" href="#Visualizaci%C3%B3n-2---Costo-de-una-dieta-saludable-en-Argentina">¶</a></h2><p>Mostramos el costo por año en pesos corrientes. La línea une los años y los puntos permiten identificar cada observación anual.</p>
+<h2 id="La-dieta-sigue-encareci%C3%A9ndose">La dieta sigue encareci&#233;ndose<a class="anchor-link" href="#La-dieta-sigue-encareci%C3%A9ndose">&#182;</a></h2><p>Argentina · Costo anual en pesos corrientes por persona por día.</p>
+
 </div>
 </div>
 </div>
@@ -8811,7 +8825,9 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>El costo en pesos corrientes aumentó entre 2017 y 2025. Este gráfico muestra valores nominales: no descuenta la inflación ni permite comparar directamente con los otros países.</p>
+<p>De <strong>$2.247,72 en 2024** a **$3.079,92 en 2025</strong>: un aumento nominal del <strong>37%</strong>.</p>
+<p>Son pesos corrientes: no descontamos la inflación ni medimos cambios en el poder adquisitivo.</p>
+
 </div>
 </div>
 </div>
@@ -8821,7 +8837,8 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Visualizaci%C3%B3n-3---Costo-y-falta-de-acceso-en-Latinoam%C3%A9rica">Visualización 3 - Costo y falta de acceso en Latinoamérica<a class="anchor-link" href="#Visualizaci%C3%B3n-3---Costo-y-falta-de-acceso-en-Latinoam%C3%A9rica">¶</a></h2><p>Cada punto representa un país en el último año con datos de costo y falta de acceso. El eje horizontal muestra el costo en dólares internacionales PPP por persona por día; el vertical, el porcentaje de población que no puede pagar la dieta.</p>
+<h2 id="Mismo-costo,-distinto-acceso">Mismo costo, distinto acceso<a class="anchor-link" href="#Mismo-costo,-distinto-acceso">&#182;</a></h2><p>Ocho países latinoamericanos · 2025. Cada punto es un país. Los dólares internacionales PPP permiten comparar costos teniendo en cuenta las diferencias de precios entre países.</p>
+
 </div>
 </div>
 </div>
@@ -8987,7 +9004,8 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Países con costos diarios parecidos pueden tener porcentajes diferentes de población sin acceso. La capacidad de pagar la dieta también puede depender de los ingresos y su distribución, que no medimos en este gráfico. La comparación muestra una relación, no una causa.</p>
+<p>México y Uruguay: <strong>4,54 dólares PPP por persona por día</strong>, al redondeo publicado. Pero no podía pagar la dieta el <strong>20% en México</strong> y el <strong>32% en Uruguay</strong>: <strong>12 puntos porcentuales de diferencia</strong>.</p>
+
 </div>
 </div>
 </div>
@@ -8997,9 +9015,12 @@ unable to afford a healthy diet → Percentage of the population unable to affor
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="3.-Historia-basada-en-los-datos">3. Historia basada en los datos<a class="anchor-link" href="#3.-Historia-basada-en-los-datos">¶</a></h1><h2 id="Una-dieta-saludable-se-encareci%C3%B3,-pero-el-acceso-tambi%C3%A9n-depende-de-los-ingresos">Una dieta saludable se encareció, pero el acceso también depende de los ingresos<a class="anchor-link" href="#Una-dieta-saludable-se-encareci%C3%B3,-pero-el-acceso-tambi%C3%A9n-depende-de-los-ingresos">¶</a></h2><p>En Argentina, la inflación alimentaria alcanzó su pico del período en 2024 y luego se desaceleró. El costo nominal de una dieta saludable aumentó entre 2017 y 2025. Son dos series con unidades y frecuencias diferentes, por lo que las mostramos por separado.</p>
-<p>La comparación latinoamericana muestra que países con costos parecidos pueden tener porcentajes distintos de población que no puede pagar la dieta. Esto sugiere que el precio no alcanza para explicar el acceso; los ingresos podrían ser otro factor, aunque no los analizamos aquí.</p>
-<p>Argentina no aparece en el tercer gráfico porque Data360 no publica para el país el indicador de población sin acceso. Dejamos esa ausencia como una limitación y no completamos el dato con una estimación propia.</p>
+<h1 id="3.-Una-dieta-m%C3%A1s-cara-y-un-acceso-desigual">3. Una dieta m&#225;s cara y un acceso desigual<a class="anchor-link" href="#3.-Una-dieta-m%C3%A1s-cara-y-un-acceso-desigual">&#182;</a></h1><ul>
+<li><strong>Argentina:</strong> la inflación se desaceleró, pero el costo nominal de la dieta siguió aumentando.</li>
+<li><strong>Comparación regional:</strong> un mismo costo puede coexistir con distintos niveles de falta de acceso.</li>
+</ul>
+<p>El precio por sí solo no describe toda la diferencia. No analizamos el efecto de los ingresos ni establecemos causas.</p>
+
 </div>
 </div>
 </div>
